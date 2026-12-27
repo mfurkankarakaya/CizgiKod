@@ -1,7 +1,9 @@
 /* Modül 8 — Zamanlayıcılar, Animasyon ve Etkileşim */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 8, ad: 'Animasyon ve Etkileşim', renk: '#FFB3B3', kisa: 'Oyun döngüsü, zıplayan top, fare', rozet: 'Canlandırıcı',
     ozet: 'Kaplumbağa güzel çizer ama hızlı oyunlar için ağırdır. Şimdi sahneye pygame çıkıyor: saniyede 60 resim.',
@@ -29,10 +31,10 @@ while devam:
 
 pygame.quit()`,
         canli: true,
-        tahmin: { soru: 'Nokta saniyede kaç kez çiziliyor?', secenek: ['1', 'Onlarca kez', 'Yalnızca tıklayınca'], dogru: 1, neden: 'Döngü her turda ekranı boyayıp noktayı baştan çiziyor. Hep aynı yere çizdiği için duruyor gibi görünüyor.' },
+        tahmin: { soru: 'Nokta saniyede kaç kez çiziliyor?', secenek: ['1', 'Onlarca kez', 'Yalnızca tıklayınca'], dogru: 1, yanlis: ['Bir kez çizilmesi için çizim satırının döngünün dışında olması gerekirdi.', '', 'Çizim satırı bir tıklama koşuluna bağlı değil; döngünün her turunda çalışıyor.'], neden: 'Döngü her turda ekranı boyayıp noktayı baştan çiziyor. Hep aynı yere çizdiği için duruyor gibi görünüyor.' },
         satirlar: [[3, 4, 'pygame\'i uyandır, 600 × 450 bir pencere aç.'], [9, 11, 'Dinle: pencere kapatıldı mı? Kapatıldıysa döngü bitsin.'], [13, 13, 'Çiz: önce bütün ekranı boya. Renk üç sayı: kırmızı, yeşil, mavi.'], [14, 14, 'Nereye, ne renk, merkez (x, y), yarıçap.'], [15, 15, 'Hazırladığın resmi göster. Bu satır olmadan ekran değişmez.']],
         ayar: [{ ad: 'Yarıçap', bul: /circle\(ekran, \([^)]*\), \([^)]*\), /, tur: 'aralik', min: 5, max: 220, adim: 5 }, { ad: 'x', bul: /circle\(ekran, \([^)]*\), \(/, tur: 'aralik', min: 0, max: 600, adim: 10 }, { ad: 'Kırmızı ışık', bul: 'circle(ekran, (', tur: 'aralik', min: 0, max: 255, adim: 5 }],
-        dene: ['Merkezi (0, 0) yap. Noktanın kaçta kaçı görünüyor?', 'Birinci dairenin üstüne iki küçük daire koy: göz. Çizim sırası önemli, sonra gelen üstte kalır.', '<code>pygame.draw.rect(ekran, "teal", (100, 300, 200, 40))</code> dikdörtgen çizer: x, y, genişlik, yükseklik.'],
+        dene: ['Merkezi (0, 0) yap. Noktanın kaçta kaçı görünüyor?' + C('Dörtte biri. (0, 0) sol üst köşe olduğu için dairenin yalnızca sağ alt çeyreği pencerenin içinde kalır.'), 'Birinci dairenin üstüne iki küçük daire koy: göz. Çizim sırası önemli, sonra gelen üstte kalır.', '<code>pygame.draw.rect(ekran, "teal", (100, 300, 200, 40))</code> dikdörtgen çizer: x, y, genişlik, yükseklik.'],
         dikkat: '<code>pygame.display.update()</code> döngünün <b>içinde</b> olmalı. Girintisi kayarsa siyah bir pencereye bakakalırsın.',
         gorev: {
           metin: 'Trafik lambası çiz: aynı hizada, alt alta <b>kırmızı, sarı, yeşil</b> üç daire. En üstte kırmızı olsun, daireler birbirine değmesin.',
@@ -112,10 +114,10 @@ while devam:
 
 pygame.quit()`,
         canli: true,
-        tahmin: { soru: '<code>ekran.fill(...)</code> satırı silinirse gökyüzünde ne görürsün?', secenek: ['Kaplumbağanın arkasında uzayan izi', 'Hiçbir fark olmaz', 'Kaplumbağa durur'], dogru: 0, neden: 'Eski kareler silinmeyince üst üste birikir.' },
+        tahmin: { soru: '<code>ekran.fill(...)</code> satırı silinirse gökyüzünde ne görürsün?', secenek: ['Kaplumbağanın arkasında uzayan izi', 'Hiçbir fark olmaz', 'Kaplumbağa durur'], dogru: 0, yanlis: ['', 'Fark olur: ekranı her karede temizleyen satır o.', 'Kaplumbağayı yürüten <code>x = x + hiz</code> satırı. O yerinde duruyor.'], neden: 'Eski kareler silinmeyince üst üste birikir.' },
         satirlar: [[5, 5, 'Tempoyu tutan saat.'], [6, 6, 'Hazır bir resim. Kendi bilgisayarında dosyanın yanına koyman gerekir; Rehber\'den indirebilirsin.'], [17, 19, 'Güncelle: biraz ilerle. Sağdan çıktıysa soldan, resmin eni kadar geriden gir.'], [21, 24, 'Çiz: gök, çimen, kaplumbağa, göster. <code>blit</code> "resmi şuraya bas" demek.'], [25, 25, 'Bir sonraki kareye kadar bekle.']],
         ayar: [{ ad: 'Hız', bul: 'hiz = ', tur: 'aralik', min: 0, max: 25 }, { ad: 'Kare / saniye', bul: 'saat.tick(', tur: 'aralik', min: 2, max: 60 }, { ad: 'Resim', bul: 'image.load(', tur: 'secim', secenek: [['kaplumbağa', '"kaplumbaga.png"'], ['yıldız', '"yildiz.png"'], ['elma', '"elma.png"']] }],
-        dene: ['Kare sayısını 5 yap. Hareket ne zaman "hareket" olmaktan çıkıyor?', 'y de değişsin: <code>y = 250 - abs((x % 100) - 50)</code> ile zıplayarak yürüt.', 'Geriye doğru yürüt; ekrana nereden girmesi gerekir?'],
+        dene: ['Kare sayısını 5 yap. Hareket ne zaman "hareket" olmaktan çıkıyor?' + C('Kişiden kişiye değişir ama çoğumuz saniyede yaklaşık 10-12 karenin altında resimleri tek tek seçmeye başlarız.'), 'y de değişsin: <code>y = 250 - abs((x % 100) - 50)</code> ile zıplayarak yürüt.', 'Geriye doğru yürüt; ekrana nereden girmesi gerekir?' + C('Sağdan. Hızı eksi yap, koşulu da çevir: <code>if x &lt; -100:</code> olunca <code>x = 600</code>.')],
         dikkat: 'Başlangıç değerleri (<code>x = 0</code>) döngünün <b>dışında</b> olmalı. İçeride olursa her karede başa döner ve kaplumbağa yerinde sayar.',
         gorev: {
           metin: 'Bir damla yap: yukarıdan <b>aşağı</b> düşsün, ekranın altından çıkınca yeniden yukarıdan başlasın. Hiç durmasın.',
@@ -205,10 +207,10 @@ while devam:
 
 pygame.quit()`,
         canli: true,
-        tahmin: { soru: 'Sağ duvarda neden <code>x >= 600</code> değil <code>x + en >= 600</code>?', secenek: ['x resmin sol kenarı olduğu için', '600 fazla büyük', 'Süs'], dogru: 0, neden: 'Resmin adresi sol üst köşesidir. Sağ kenarı bulmak için genişliğini eklersin.' },
+        tahmin: { soru: 'Sağ duvarda neden <code>x >= 600</code> değil <code>x + en >= 600</code>?', secenek: ['x resmin sol kenarı olduğu için', '600 fazla büyük', 'Süs'], dogru: 0, yanlis: ['', 'Pencerenin eni gerçekten 600. Sorun duvarın yeri değil; x, resmin neresini gösteriyor?', '<code>en</code> eklemesini silip çalıştır: top duvara değince değil, duvarın içinde kaybolunca döner.'], neden: 'Resmin adresi sol üst köşesidir. Sağ kenarı bulmak için genişliğini eklersin.' },
         satirlar: [[7, 7, 'Resmin genişliği (100). Kare olduğu için boyu da aynı.'], [11, 12, 'İki yönün hızı ayrı.'], [22, 23, 'Sol ya da sağ duvar: yatay hız ters döner.'], [24, 25, 'Tavan ya da taban: dikey hız ters döner.']],
         ayar: [{ ad: 'Yatay hız', bul: 'hizx = ', tur: 'aralik', min: -15, max: 15 }, { ad: 'Dikey hız', bul: 'hizy = ', tur: 'aralik', min: -15, max: 15 }],
-        dene: ['Yerçekimi: her karede <code>hizy = hizy + 0.4</code> ekle. Top taban altına gömülüyorsa <code>y = 450 - en</code> ile kaldır.', 'Sekerken biraz yavaşlasın: <code>hizx = -hizx * 0.9</code>', 'İki top için kaç değişken gerekir? On top için? (5. derste daha iyi bir yol var.)'],
+        dene: ['Yerçekimi: her karede <code>hizy = hizy + 0.4</code> ekle. Top taban altına gömülüyorsa <code>y = 450 - en</code> ile kaldır.', 'Sekerken biraz yavaşlasın: <code>hizx = -hizx * 0.9</code>', 'İki top için kaç değişken gerekir? On top için? (5. derste daha iyi bir yol var.)' + C('Bir top için dört değişken var: x, y, hizx, hizy. İki top 8, on top 40 değişken ister. Sayı bu kadar büyüyünce ayrı ayrı ad vermek yerine başka bir yol gerekir.')],
         dikkat: 'Top duvara yapışıp titriyorsa bir karede duvarın içine girmiş ve her karede yön değiştiriyordur. Sekince x\'i duvarın dibine geri koy.',
         gorev: {
           metin: 'Disko topu: ekranda seken bir <b>daire</b> yap, her duvara çarptığında <b>rengi değişsin</b>. Dört duvardan da seksin, dışarı kaçmasın.',
@@ -317,10 +319,10 @@ while devam:
 
 pygame.quit()`,
         canli: true,
-        tahmin: { soru: 'Bu programda <code>ekran.fill</code> neden döngünün dışında?', secenek: ['Unutulmuş', 'İçeride olsa her karede resmi silerdi', 'Boyama hızlansın diye'], dogru: 1, neden: 'Animasyonda silmek isteriz, boyamada istemeyiz. Aynı satır, yerine göre dost ya da düşman.' },
+        tahmin: { soru: 'Bu programda <code>ekran.fill</code> neden döngünün dışında?', secenek: ['Unutulmuş', 'İçeride olsa her karede resmi silerdi', 'Boyama hızlansın diye'], dogru: 1, yanlis: ['Unutulmuş değil. Ekran döngü başlamadan bir kez boyanıyor; satırı içeri alıp çalıştır, nedenini gör.', '', 'Sebep hız değil. Silinen noktalar bir sonraki karede geri gelir miydi, onu düşün.'], neden: 'Animasyonda silmek isteriz, boyamada istemeyiz. Aynı satır, yerine göre dost ya da düşman.' },
         satirlar: [[6, 6, 'Kâğıdı bir kez boya.'], [8, 8, 'Bayrak: şu an boyuyor muyuz?'], [15, 18, 'Basınca bayrak kalkar, bırakınca iner.'], [20, 22, 'Bayrak kalkıksa farenin yerini sor, oraya nokta bas.']],
         ayar: [{ ad: 'Fırça', bul: 'renk, yer, ', tur: 'aralik', min: 1, max: 60 }],
-        dene: ['Çok hızlı sürükle: noktalar ayrılıyor. Neden? Saniyede kaç kare olduğunu düşün.', 'Rengi her noktada rastgele yap: gökkuşağı fırçası.', 'Boşluk tuşuna basınca <code>ekran.fill</code> ile sayfayı temizlet: <code>olay.key == pygame.K_SPACE</code>'],
+        dene: ['Çok hızlı sürükle: noktalar ayrılıyor. Neden? Saniyede kaç kare olduğunu düşün.' + C('Her karede yalnızca bir nokta basılır. Elin iki kare arasında uzun bir yol giderse aradaki yere hiç nokta düşmez. Çözüm, eski yer ile yeni yer arasına <code>pygame.draw.line</code> çizmektir.'), 'Rengi her noktada rastgele yap: gökkuşağı fırçası.', 'Boşluk tuşuna basınca <code>ekran.fill</code> ile sayfayı temizlet: <code>olay.key == pygame.K_SPACE</code>'],
         dikkat: 'Olay kontrolleri <code>for olay in ...</code> döngüsünün içinde olmalı. Dışarı kayarsa yalnızca en son olayı görürsün.',
         gorev: {
           metin: 'Boya programına renk tuşları ekle: <code>k</code> kırmızı, <code>m</code> mavi, <code>y</code> yeşil. Tuşa basınca bundan sonraki noktalar o renkte olsun.',
@@ -430,7 +432,7 @@ while devam:
 
 pygame.quit()`,
         canli: true,
-        tahmin: { soru: '<code>balonlar.update()</code> kaç balonu hareket ettirir?', secenek: ['Son ekleneni', 'Sürüdeki hepsini', 'Tıklananı'], dogru: 1, neden: 'Group, içindeki her nesnenin <code>update</code> yöntemini sırayla çağırır.' },
+        tahmin: { soru: '<code>balonlar.update()</code> kaç balonu hareket ettirir?', secenek: ['Son ekleneni', 'Sürüdeki hepsini', 'Tıklananı'], dogru: 1, yanlis: ['Bu satırda hangi balon olduğu yazmıyor; emir sürünün tamamına veriliyor.', '', 'Tıklama yalnızca yeni balon doğuruyor. <code>update</code> satırı tıklamayı beklemez, her karede çalışır.'], neden: 'Group, içindeki her nesnenin <code>update</code> yöntemini sırayla çağırır.' },
         satirlar: [[4, 4, 'Kalıbın adı. <code>Sprite</code> üstüne kurulu: pygame\'in hazır oyun nesnesi.'], [5, 11, 'Balon doğarken: boyunu, resmini, yerini ve hızını kendi üstüne (<code>self</code>) yaz.'], [13, 16, 'Her karede: yüksel. Ekranın üstünden çıktıysan sürüden ayrıl.'], [21, 21, 'Boş sürü.'], [29, 29, 'Tıklanan yerde yeni bir balon üret, sürüye kat.'], [31, 33, 'Üç satır, kaç balon olursa olsun yeter.']],
         ayar: [{ ad: 'En hızlı', bul: 'randint(1, ', tur: 'aralik', min: 1, max: 20 }, { ad: 'En büyük', bul: 'randint(30, ', tur: 'aralik', min: 30, max: 200, adim: 5 }],
         dene: ['Sahneye art arda dokun.', '<code>balon.png</code> yerine <code>yildiz.png</code> koy, hızı eksi yap: yıldız yağmuru.', 'Tıklama yerine her karede küçük bir olasılıkla balon doğsun: <code>if random.randint(1, 20) == 1:</code>'],

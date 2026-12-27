@@ -1,7 +1,9 @@
 /* Modül 7 — Fonksiyonlar */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 7, ad: 'Fonksiyonlar', renk: '#DCC8FF', kisa: 'Kendi komutlarını icat et', rozet: 'Komut Mucidi',
     ozet: 'print, forward, randint… Hepsini birileri yazdı. Artık listeye kendi komutlarını ekleme sırası sende.',
@@ -28,10 +30,10 @@ t.goto(-200, 120)
 yildiz()
 t.goto(90, -80)
 yildiz()`,
-        tahmin: { soru: 'Son üç <code>yildiz()</code> satırını silersen ne çizilir?', secenek: ['Bir yıldız', 'Hiçbir şey', 'Üç yıldız'], dogru: 1, neden: 'Tarif duruyor ama kimse onu istemiyor.' },
-        satirlar: [[5, 5, '<code>def</code>, komutun adı, parantez ve iki nokta.'], [6, 10, 'Gövde: komut çağrılınca yapılacaklar. Kalemi kendisi indirip kaldırıyor, dışarıdaki düşünmesin.'], [13, 13, 'Çağrı. Parantezler "şimdi yap" demek.'], [14, 17, 'Yer değiştir, yeniden çağır. Yıldızın nasıl çizildiğini düşünmene gerek kalmadı.']],
+        tahmin: { soru: 'Son üç <code>yildiz()</code> satırını silersen ne çizilir?', secenek: ['Bir yıldız', 'Hiçbir şey', 'Üç yıldız'], dogru: 1, yanlis: ['<code>def</code> satırları çizmez, yalnızca nasıl çizileceğini anlatır. Çizim çağrıyla başlar.', '', 'Üç yıldız, üç çağrıdan geliyordu. Onları sildin.'], neden: 'Tarif duruyor ama kimse onu istemiyor.' },
+        satirlar: [[5, 5, '<code>def</code>, komutun adı, parantez ve iki nokta.'], [6, 10, 'Gövde: komut çağrılınca yapılacaklar. Kalemi kendisi indirip kaldırıyor; komutu çağırırken bunu düşünmen gerekmiyor.'], [13, 13, 'Çağrı. Parantezler "şimdi yap" demek.'], [14, 17, 'Yer değiştir, yeniden çağır. Yıldızın nasıl çizildiğini düşünmene gerek kalmadı.']],
         ayar: [{ ad: 'Kol boyu', bul: 't.forward(', tur: 'aralik', min: 20, max: 160, adim: 5 }],
-        dene: ['Tarifte kol boyunu değiştir; üç yıldız birden değişiyor. Kopyala-yapıştır yapsaydın?', 'Parantezsiz yalnızca <code>yildiz</code> yaz. Hata da yok, yıldız da.', 'Son üç çağrıyı bir <code>for</code> döngüsüne ve rastgele yerlere çevir.'],
+        dene: ['Tarifte kol boyunu değiştir; üç yıldız birden değişiyor. Kopyala-yapıştır yapsaydın?' + C('Aynı sayıyı üç yerde ayrı ayrı değiştirecektin. Birini atlarsan yıldızlardan biri farklı kalır ve sebebini ararsın.'), 'Parantezsiz yalnızca <code>yildiz</code> yaz. Hata da yok, yıldız da.', 'Son üç çağrıyı bir <code>for</code> döngüsüne ve rastgele yerlere çevir.'],
         dikkat: 'Tanım, çağrıdan yukarıda olmalı. Python kodu yukarıdan okur; henüz ezberlemediği komutu tanımaz.',
         gorev: {
           metin: '<code>ev</code> adında bir komut icat et: bir kare gövde ve üstünde üçgen bir çatı çizsin. Sonra onu <b>en az üç farklı yerde</b> çağırıp küçük bir sokak kur.',
@@ -106,7 +108,7 @@ def yuz(x, y, boy, renk):
 yuz(-130, 90, 90, "gold")
 yuz(130, 130, 55, "tomato")
 yuz(60, -110, 120, "skyblue")`,
-        tahmin: { soru: '<code>yuz("gold", 90, -130, 90)</code> yazsan?', secenek: ['Python doğru yerlerine koyar', 'x yerine "gold" gider, hata çıkar', 'Aynı yüzü çizer'], dogru: 1, neden: 'Python anlamına değil sırasına bakar. Adlarını yazarsan sıra önemsizleşir: <code>yuz(renk="gold", x=-130, y=90, boy=90)</code>' },
+        tahmin: { soru: '<code>yuz("gold", 90, -130, 90)</code> yazsan?', secenek: ['Python doğru yerlerine koyar', 'x yerine "gold" gider, hata çıkar', 'Aynı yüzü çizer'], dogru: 1, yanlis: ['Python "gold" yazısının renk olduğunu anlamaz; ilk değeri ilk boşluğa koyar.', '', 'Aynı yüz için değerlerin aynı sırada gelmesi gerekir. Burada renk en öne geçti.'], neden: 'Python anlamına değil sırasına bakar. Adlarını yazarsan sıra önemsizleşir: <code>yuz(renk="gold", x=-130, y=90, boy=90)</code>' },
         satirlar: [[5, 5, 'Dört boşluk: nereye, ne kadar, ne renk.'], [7, 7, 'Merkez (x, y) olsun diye boy kadar aşağıdan başla.'], [12, 14, 'Gözler: biri solda (-1), biri sağda (1). Uzaklıklar boy\'a göre hesaplandığı için yüz büyüyünce gözler de büyür.'], [19, 19, 'Dairenin yalnızca 120 derecelik parçası: gülümseme.'], [22, 24, 'Aynı tarif, üç ayrı yüz.']],
         ayar: [{ ad: 'Ortadaki yüzün boyu', bul: 'yuz(60, -110, ', tur: 'aralik', min: 20, max: 170, adim: 5 }, { ad: 'Gülümseme', bul: 'boy * 0.58, ', tur: 'aralik', min: 20, max: 360, adim: 10 }],
         dene: ['Rastgele yer, boy ve renkle 15 yüz çizdir. Gereken tek şey bir döngü ve <code>yuz(...)</code>.', 'Varsayılan değer ver: <code>def yuz(x, y, boy=60, renk="gold"):</code>. Artık <code>yuz(0, 0)</code> yeter.', 'Üzgün yüz için bir parametre daha ekle.'],
@@ -154,10 +156,10 @@ print(f"{ekran} inç = {cm:.1f} cm")
 iki_ekran = inc_cm(ekran) + inc_cm(ekran)
 print(f"İki tanesi yan yana: {iki_ekran:.1f} cm")`,
         girdi: ['24'],
-        tahmin: { soru: '<code>return</code> yerine <code>print</code> yazılsaydı 8. satır ne yapardı?', secenek: ['Aynı çalışırdı', 'Hata verirdi: toplanacak değer yok', '0 bulurdu'], dogru: 1, neden: 'return yoksa fonksiyon boş el, yani <code>None</code> döndürür. None + None toplanmaz.' },
+        tahmin: { soru: '<code>return</code> yerine <code>print</code> yazılsaydı 8. satır ne yapardı?', secenek: ['Aynı çalışırdı', 'Hata verirdi: toplanacak değer yok', '0 bulurdu'], dogru: 1, yanlis: ['Fonksiyonun içindeki <code>print</code> sayıyı ekrana yazar ama sana teslim etmez. Toplanacak bir şey kalmaz.', '', '<code>return</code> yoksa gelen 0 değil <code>None</code> olur, yani "hiçbir şey". Onunla hesap yapılamaz.'], neden: 'return yoksa fonksiyon boş el, yani <code>None</code> döndürür. None + None toplanmaz. Program aslında oraya bile varamaz: 6. satır da None\'ı ondalıklı yazmaya çalışırken durur.' },
         satirlar: [[1, 2, 'Girdi: inç. Çıktı: santimetre. Bir inç 2,54 cm.'], [5, 5, 'Dönen değere cm adı takılıyor.'], [6, 6, '<code>:.1f</code> virgülden sonra tek basamak göster demek.'], [8, 8, 'Fonksiyon çağrısı, değeriyle işlemin tam ortasında durabilir.']],
         ayar: [{ ad: 'Basamak', bul: '{cm:.', tur: 'aralik', min: 0, max: 5 }],
-        dene: ['<code>return</code>\'ün altına bir <code>print("buradayım")</code> koy. Neden hiç yazmıyor?', '<code>def buyugu(a, b):</code> yaz; if ile büyük olanı return etsin.', 'Fonksiyonu fonksiyona ver: <code>round(inc_cm(24))</code>'],
+        dene: ['<code>return</code>\'ün altına bir <code>print("buradayım")</code> koy. Neden hiç yazmıyor?' + C('<code>return</code> fonksiyondan çıkış kapısıdır. Değeri teslim eden Python dışarı çıkar, altındaki satıra hiç uğramaz.'), '<code>def buyugu(a, b):</code> yaz; if ile büyük olanı return etsin.', 'Fonksiyonu fonksiyona ver: <code>round(inc_cm(24))</code>'],
         dikkat: '<code>return</code> fonksiyonu o anda bitirir. Altında kalan satırlara sıra gelmez.',
         gorev: {
           metin: '<code>santigrat(f)</code> fonksiyonu Fahrenhayt dereceyi santigrata çevirip <b>döndürsün</b>: 32 çıkar, 5 ile çarp, 9\'a böl. Sonra onu kullanarak 212 derecenin karşılığını yazdır.',
@@ -196,10 +198,10 @@ def spiral(x, y):
 turtle.onscreenclick(spiral)
 turtle.mainloop()`,
         canli: true,
-        tahmin: { soru: 'Programı çalıştırıp hiç dokunmazsan ne çizilir?', secenek: ['Bir spiral', 'Hiçbir şey, bekler', 'Program kapanır'], dogru: 1, neden: 'Komut hazır ama onu tetikleyecek olay henüz yaşanmadı.' },
+        tahmin: { soru: 'Programı çalıştırıp hiç dokunmazsan ne çizilir?', secenek: ['Bir spiral', 'Hiçbir şey, bekler', 'Program kapanır'], dogru: 1, yanlis: ['<code>onscreenclick</code> spirali çizmez, yalnızca "tıklanınca bunu çağır" diye not alır.', '', '<code>mainloop</code> pencereyi açık tutar ve olay bekler; kapatmak sana kalır.'], neden: 'Komut hazır ama onu tetikleyecek olay henüz yaşanmadı.' },
         satirlar: [[8, 8, 'Tıklama olayına bağlanacak komut mutlaka iki parametre alır: x ve y.'], [17, 17, 'Bağlama satırı. <code>spiral</code> parantezsiz.'], [18, 18, '"Pencereyi açık tut, olayları dinle." Kendi bilgisayarında bu satır şart.']],
         ayar: [{ ad: 'Açı', bul: 't.left(', tur: 'aralik', min: 20, max: 170 }],
-        dene: ['Çalıştırıp sahneye dokun, dokun, dokun.', '<code>onscreenclick(t.goto)</code> yaz: turtle\'ın kendi komutu da bağlanabilir. Bağlantı oyunu gibi olur.', 'Bağlama satırında bilerek <code>spiral(0, 0)</code> yaz ve ne olduğunu gör.'],
+        dene: ['Çalıştırıp sahneye dokun, dokun, dokun.', '<code>onscreenclick(t.goto)</code> yaz: turtle\'ın kendi komutu da bağlanabilir. Bağlantı oyunu gibi olur.', 'Bağlama satırında bilerek <code>spiral(0, 0)</code> yaz ve ne olduğunu gör.' + C('Daha kimse dokunmadan ortaya bir spiral çizilir, sonra dokunuşların işe yaramaz. Parantez "şimdi yap" dedi; bağlanacak bir komut kalmadı.')],
         dikkat: 'Bağlarken parantez koyarsan komut o anda çalışır, geriye bağlanacak bir şey kalmaz. ÇizgiKod bunu görürse seni uyarır.',
         gorev: {
           metin: 'Aynalı damga: ekranda bir yere dokununca <b>dört yansımanın</b> dördüne de birer nokta bassın. Noktaların arasında çizgi kalmasın.',
@@ -256,7 +258,7 @@ turtle.onkeypress(saga, "Right")
 turtle.listen()
 turtle.mainloop()`,
         canli: true,
-        tahmin: { soru: '<code>turtle.listen()</code> satırını silersen?', secenek: ['Hata verir', 'Tuşlara basarsın, hiçbir şey olmaz', 'Yalnız yukarı ok çalışır'], dogru: 1, neden: 'Bağlantılar kurulu ama kimse dinlemiyor. Hata da çıkmadığı için bulması zor bir eksiktir.' },
+        tahmin: { soru: '<code>turtle.listen()</code> satırını silersen?', secenek: ['Hata verir', 'Tuşlara basarsın, hiçbir şey olmaz', 'Yalnız yukarı ok çalışır'], dogru: 1, yanlis: ['Eksik bir <code>listen</code> satırı yazım yanlışı değildir, Python şikâyet etmez.', '', 'Üç tuş da aynı yolla bağlandı. Biri çalışıyorsa üçü de çalışır, çalışmıyorsa hiçbiri çalışmaz.'], neden: 'Bağlantılar kurulu ama kimse dinlemiyor. Hata da çıkmadığı için bulması zor bir eksiktir.' },
         satirlar: [[7, 14, 'Üç küçük komut. Hepsi tek satırlık olsa bile adları işlerini anlatıyor.'], [16, 18, 'Önce komut, sonra tuşun adı.'], [19, 19, 'Dinlemeye başla.']],
         ayar: [{ ad: 'Adım', bul: 't.forward(', tur: 'aralik', min: 2, max: 80, adim: 2 }, { ad: 'Dönüş', bul: 't.left(', tur: 'aralik', min: 5, max: 90, adim: 5 }],
         dene: ['Sahnenin altındaki tuşları ya da klavyeyi kullanıp adının ilk harfini çiz.', 'Geri giden bir tuş ekle: <code>"Down"</code>', '<code>t.undo()</code> çağıran bir komutu <code>"z"</code> tuşuna bağla: geri al tuşun oldu.'],

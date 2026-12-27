@@ -1,7 +1,9 @@
 /* Modül 6 — Rastgele Sayılar ve Oyunlar */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 6, ad: 'Rastgelelik ve Oyunlar', renk: '#FFCBA0', kisa: 'Zar, tahmin, kart, kaleydoskop', rozet: 'Şans Mühendisi',
     ozet: 'Her çalıştırmada başka bir şey olsun istiyorsan zarı Python\'a attırırsın. Oyunların tadı da buradan geliyor.',
@@ -20,10 +22,10 @@ for atis in range(5):
     print("Zar:", zar, "*" * zar)
 
 print("Toplam:", toplam)`,
-        tahmin: { soru: 'Programı iki kez çalıştırsan aynı sonuç çıkar mı?', secenek: ['Evet, kod aynı', 'Çok büyük olasılıkla hayır', 'Yalnızca toplam aynı çıkar'], dogru: 1, neden: 'Kod aynı ama her çalıştırmada zarlar yeniden atılır.' },
+        tahmin: { soru: 'Programı iki kez çalıştırsan aynı sonuç çıkar mı?', secenek: ['Evet, kod aynı', 'Çok büyük olasılıkla hayır', 'Yalnızca toplam aynı çıkar'], dogru: 1, yanlis: ['Kod "6 gelsin" demiyor, "zar at" diyor. Aynı zarı iki kez atmak aynı sonucu vermek zorunda değil.', '', 'Toplam, zarlardan hesaplanıyor. Zarlar değişince onun aynı kalması ancak rastlantı olur.'], neden: 'Kod aynı ama her çalıştırmada zarlar yeniden atılır.' },
         satirlar: [[1, 1, 'Modülü çağır.'], [3, 3, 'Toplam 0\'dan başlar, her turda üstüne eklenir.'], [5, 5, '1, 2, 3, 4, 5 ya da 6.'], [7, 7, 'Zar kadar yıldız: küçük bir çubuk grafik.']],
         ayar: [{ ad: 'Atış', bul: 'range(', tur: 'aralik', min: 1, max: 20 }, { ad: 'Zarın yüzü', bul: 'randint(1, ', tur: 'aralik', min: 2, max: 20 }],
-        dene: ['İki zar atıp toplamlarını yazdır, 20 kez. En sık hangi sayı geliyor? Neden 2 ile 12 nadir?', '<code>randint(6, 1)</code> yaz. Python neye itiraz ediyor?', '<code>random.seed(42)</code> satırını import\'un altına koy ve birkaç kez çalıştır. Şans nereye gitti?'],
+        dene: ['İki zar atıp toplamlarını yazdır, 20 kez. En sık hangi sayı geliyor? Neden 2 ile 12 nadir?' + C('Çok denersen en sık 7 gelir. 7\'yi yapmanın altı yolu var (1+6, 2+5, 3+4 ve tersleri); 2\'nin tek yolu 1+1, 12\'nin tek yolu 6+6. 20 atış az olduğundan senin listende başka bir sayı öne geçebilir.'), '<code>randint(6, 1)</code> yaz. Python neye itiraz ediyor?' + C('Sıraya. Önce küçük sayı yazılır; 6\'dan başlayıp 1\'e varan bir aralık onun için boştur.'), '<code>random.seed(42)</code> satırını import\'un altına koy ve birkaç kez çalıştır. Şans nereye gitti?' + C('Bir yere gitmedi, sabitlendi: aynı tohum her seferinde aynı zarları getirir. Hata ararken işe yarar, çünkü sorun her çalıştırmada aynı yerde çıkar.')],
         dikkat: '<code>import random</code> satırını unutursan "name \'random\' is not defined" hatası alırsın. Ayrıca dosyana <code>random.py</code> adını verme; Python senin dosyanı modül sanar.',
         gorev: {
           metin: 'Beş zar: 5 zarı at, hepsini <code>zarlar</code> adlı listede topla, listeyi küçükten büyüğe sırala ve yazdır. Beşi de aynıysa <code>Beşi de aynı!</code>, değilse zarların toplamını yazsın.',
@@ -72,7 +74,7 @@ while tahmin != sayi:
 
 print(f"Buldun! Sayı {sayi}, {hak} tahminde.")`,
         girdi: ['50', '25', '12', '6', '3', '1', '2', '4', '5', '7', '8', '9', '10', '11', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75', '76', '77', '78', '79', '80', '81', '82', '83', '84', '85', '86', '87', '88', '89', '90', '91', '92', '93', '94', '95', '96', '97', '98', '99', '100'],
-        tahmin: { soru: 'İlk tahminde bilirsen döngü kaç tur döner?', secenek: ['0', '1', 'Sonsuza kadar'], dogru: 0, neden: 'Koşul en başta "farklı mı?" diye soruyor. Farklı değilse gövdeye hiç girilmez.' },
+        tahmin: { soru: 'İlk tahminde bilirsen döngü kaç tur döner?', secenek: ['0', '1', 'Sonsuza kadar'], dogru: 0, yanlis: ['', 'Bir tur dönmesi için koşulun en az bir kez doğru çıkması gerekir. İki sayı aynıysa "farklı mı?" sorusunun cevabı hayır.', 'Sonsuza kadar dönmesi için tahminin hep yanlış kalması gerekirdi.'], neden: 'Koşul en başta "farklı mı?" diye soruyor. Farklı değilse gövdeye hiç girilmez.' },
         satirlar: [[3, 3, 'Gizli sayı. Ekrana yazdırmıyoruz tabii.'], [5, 5, 'İlk tahmin döngüden önce; koşulun bakacağı bir değer lazım.'], [7, 7, 'Yanlış olduğu sürece.'], [8, 11, 'İpucu ver.'], [12, 13, 'Yeni tahmin al, sayacı artır. Bu satır olmasa döngü bitmezdi.'], [15, 15, 'Buraya ancak doğru bilince gelinir.']],
         ayar: [{ ad: 'En büyük sayı', bul: 'randint(1, ', tur: 'aralik', min: 5, max: 1000, adim: 5 }],
         dene: ['Rolleri değiştir: sen sayı tut, bir arkadaşın ortadan bölerek 7 soruda bulsun.', 'Tahmin 5\'ten az yaklaştıysa "Çok sıcak!" de. <code>abs(tahmin - sayi) < 5</code> aradaki farkın büyüklüğüne bakar.', 'Sayıyı test ederken 5. satırın üstüne <code>print(sayi)</code> koy, bitince sil. Programcılar da böyle hile yapar.'],
@@ -142,10 +144,10 @@ for n in range(40):
     for m in range(buyukluk):
         t.forward(m * 2)
         t.left(91)`,
-        tahmin: { soru: '<code>random.choice(renkler)</code> ne yapar?', secenek: ['Listeyi karıştırır', 'Listeden bir eleman seçer', 'Yeni bir renk uydurur'], dogru: 1, neden: 'Seçer ama listeden çıkarmaz; aynı renk yine gelebilir.' },
+        tahmin: { soru: '<code>random.choice(renkler)</code> ne yapar?', secenek: ['Listeyi karıştırır', 'Listeden bir eleman seçer', 'Yeni bir renk uydurur'], dogru: 1, yanlis: ['Karıştıran komut <code>random.shuffle</code>. <code>choice</code> listenin sırasına dokunmaz.', '', '<code>choice</code> yalnızca listede olanlardan seçer; orada olmayan bir rengi bilemez.'], neden: 'Seçer ama listeden çıkarmaz; aynı renk yine gelebilir.' },
         satirlar: [[7, 8, 'Ekranın yarı eni ve yarı boyu. <code>//</code> tam sayı verir.'], [11, 14, 'Dört zar: renk, büyüklük, x, y. <code>randrange</code> bitişi içermez.'], [16, 18, 'Kalemi kaldır, git, indir.'], [19, 21, 'Bildiğin spiral.']],
         ayar: [{ ad: 'Spiral sayısı', bul: 'for n in range(', tur: 'aralik', min: 1, max: 80 }, { ad: 'En büyük boy', bul: 'randint(10, ', tur: 'aralik', min: 10, max: 60 }, { ad: 'Açı', bul: 't.left(', tur: 'aralik', min: 20, max: 170 }],
-        dene: ['Açıyı da şansa bırak: döngünün başında <code>aci = random.choice([61, 73, 91, 121, 144])</code>', 'Yalnızca ekranın sağ yarısına çizdir. Hangi sayı 0 olmalı?', 'Beğendiğin resmi "Resmi kaydet" ile sakla; bir daha aynısı çıkmayacak.'],
+        dene: ['Açıyı da şansa bırak: döngünün başında <code>aci = random.choice([61, 73, 91, 121, 144])</code>', 'Yalnızca ekranın sağ yarısına çizdir. Hangi sayı 0 olmalı?' + C('x satırındaki <code>-en</code>. Yerine 0 yazınca x hiç eksi olmaz, yani ortanın soluna geçilmez.'), 'Beğendiğin resmi "Resmi kaydet" ile sakla; bir daha aynısı çıkmayacak.'],
         dikkat: 'Rastgele sayıyı döngünün <b>içinde</b> çek. Dışarıda bir kez çekersen 40 spiral de aynı yere, üst üste çizilir.',
         gorev: {
           metin: 'Yıldızlı gece: koyu bir arka plana rastgele yerlerde, rastgele büyüklüklerde <b>en az 50 nokta</b> serp. Aralarında çizgi kalmasın.',
@@ -195,7 +197,7 @@ elif yuzler.index(senin) < yuzler.index(benim):
     print("Ben kazandım.")
 else:
     print("Berabere!")`,
-        tahmin: { soru: '<code>if senin > benim:</code> yazsaydık "10" ile "9" karşılaşmasını kim alırdı?', secenek: ['"10"', '"9"', 'Hata olurdu'], dogru: 1, neden: 'Metinler harf harf karşılaştırılır; "9" harfi "1" harfinden sonra gelir. İndeks kullanmamızın sebebi bu.' },
+        tahmin: { soru: '<code>if senin > benim:</code> yazsaydık "10" ile "9" karşılaşmasını kim alırdı?', secenek: ['"10"', '"9"', 'Hata olurdu'], dogru: 1, yanlis: ['Bunlar sayı değil, tırnaklı metin. Python önce ilk işaretlere bakar: "1" ile "9".', '', 'İki metin karşılaştırılabilir, Python hata vermez. Sorun da bu: yanlış sonuç sessizce çıkar.'], neden: 'Metinler harf harf karşılaştırılır; "9" işareti "1" işaretinden sonra gelir. İndeks kullanmamızın sebebi bu.' },
         satirlar: [[4, 5, 'Sıralama bizim elimizde: en güçsüz başta, as sonda. Uzun liste parantez kapanana kadar alt satıra taşabilir.'], [7, 10, 'İki yüz, iki tür.'], [12, 17, 'Üç durum: büyük, küçük, eşit.']],
         ayar: [{ ad: 'Hileli kart', bul: 'senin = ', tur: 'satir', secenek: [['şansa', 'random.choice(yuzler)'], ['hep as', '"as"'], ['hep 2', '"2"']] }],
         dene: ['Programı <code>while</code> içine al, her elden sonra "Devam mı?" diye sor.', 'Kazananın puanını tutan iki değişken ekle; 10\'a ilk ulaşan kazansın.', 'Listenin sırasını değiştir: papaz en güçsüz olsun.'],
@@ -258,10 +260,10 @@ for n in range(30):
         for m in range(buyukluk):
             t.forward(m * 2)
             t.left(91)`,
-        tahmin: { soru: 'x ve y neden 0\'dan başlıyor, eksiden değil?', secenek: ['Zaten dört köşeye yansıtıyoruz', 'Python eksiyi sevmiyor', 'Daha hızlı olsun diye'], dogru: 0, neden: 'Bir çeyreği doldurmak yeter; öteki üçünü aynalar hallediyor.' },
+        tahmin: { soru: 'x ve y neden 0\'dan başlıyor, eksiden değil?', secenek: ['Zaten dört köşeye yansıtıyoruz', 'Python eksiyi sevmiyor', 'Daha hızlı olsun diye'], dogru: 0, yanlis: ['', 'Eksi sayılar Python için olağan. Birkaç satır aşağıda -x ve -y kullanılıyor.', 'Sayının nereden başladığı hızı değiştirmez. Aşağıdaki dört adrese bak.'], neden: 'Bir çeyreği doldurmak yeter; öteki üçünü aynalar hallediyor.' },
         satirlar: [[9, 13, 'Her tur için bir renk, bir büyüklük ve bir yer.'], [15, 15, 'Dört adreslik liste. Her adresin iki parçası <code>a</code> ve <code>b</code> adlarına dağılıyor.'], [16, 21, 'Aynı spiral dört yerde birden.']],
         ayar: [{ ad: 'Tur', bul: 'for n in range(', tur: 'aralik', min: 1, max: 60 }, { ad: 'Açı', bul: 't.left(', tur: 'aralik', min: 20, max: 170 }],
-        dene: ['Listeden iki adresi sil. Hangi aynalar kaldı?', 'Adreslere <code>(y, x)</code> ve <code>(-y, -x)</code> gibi dört kardeş daha ekle: sekiz aynalı kaleydoskop.', 'Spiral yerine <code>t.dot(buyukluk)</code> koy.'],
+        dene: ['Listeden iki adresi sil. Hangi aynalar kaldı?' + C('Hangi ikisini bıraktığına bağlı. (x, y) ile (-x, y) kalırsa yalnız sağ-sol aynası, (x, y) ile (x, -y) kalırsa yalnız üst-alt aynası çalışır.'), 'Adreslere <code>(y, x)</code> ve <code>(-y, -x)</code> gibi dört kardeş daha ekle: sekiz aynalı kaleydoskop.', 'Spiral yerine <code>t.dot(buyukluk)</code> koy.'],
         dikkat: 'Renk ve büyüklük yansıma döngüsünün <b>dışında</b> seçilmeli. İçeride seçersen dört köşe birbirine benzemez, ayna kırılır.',
         gorev: {
           metin: 'Kaleydoskopa iki zar daha ekle: her turda rastgele <b>kenar</b> sayısı (3-6) ve rastgele çizgi <b>kalınlığı</b> (1-6). Dönüş açısı <code>360 / kenar + 1</code> olsun. Yansımalar bozulmasın.',

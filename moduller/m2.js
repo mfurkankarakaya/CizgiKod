@@ -1,7 +1,9 @@
 /* Modül 2 — Kaplumbağa Grafikleri */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 2, ad: 'Kaplumbağa Grafikleri', renk: '#BFE3B4', kisa: 'Kare, yıldız, renk, spiral', rozet: 'Çizgi Ustası',
     ozet: 'Kaplumbağanın elinde bir kalem var ve yalnızca senin komutunla yürüyor. Nereye giderse çizgisi orada kalıyor.',
@@ -21,10 +23,10 @@ t.left(90)
 t.forward(150)
 t.left(90)
 t.forward(150)`,
-        tahmin: { soru: 'Son satırdan sonra kaplumbağa nerede olur?', secenek: ['Başladığı yerde', 'Karenin karşı köşesinde', 'Ekranın dışında'], dogru: 0, neden: 'Dört eşit kenar ve üç çeyrek dönüşle başladığı köşeye dönüyor. Yalnız başta sağa bakıyordu, şimdi aşağı bakıyor.' },
+        tahmin: { soru: 'Son satırdan sonra kaplumbağa nerede olur?', secenek: ['Başladığı yerde', 'Karenin karşı köşesinde', 'Ekranın dışında'], dogru: 0, yanlis: ['', 'Karşı köşeye iki kenar sonra varılır. Burada dört kenar yürüdü.', 'Ekran 600 adım genişliğinde. Kaplumbağa ortadan sağa ve yukarı en çok 150 adım gidiyor.'], neden: 'Dört eşit kenar ve üç çeyrek dönüşle başladığı köşeye dönüyor. Yalnız başta sağa bakıyordu, şimdi aşağı bakıyor.' },
         satirlar: [[1, 1, 'Python çizim yapmayı doğuştan bilmez; <code>turtle</code> modülünü çağırıyoruz.'], [2, 2, 'Bir kaplumbağa alıyoruz, kısaca <code>t</code> diyoruz. <code>Pen</code> büyük P ile.'], [4, 4, '150 adım ileri. Ekran 600 adım genişliğinde.'], [5, 5, 'Olduğu yerde sola 90 derece, yani çeyrek tur.'], [6, 10, 'Aynı ikili üç kez daha. Bu tekrar canını sıktıysa haklısın, birazdan kısaltacağız.']],
         ayar: [{ ad: 'Kenar boyu', bul: 't.forward(', hepsi: true, tur: 'aralik', min: 20, max: 260, adim: 10 }, { ad: 'Dönüş açısı', bul: 't.left(', hepsi: true, tur: 'aralik', min: 0, max: 180, adim: 5 }],
-        dene: ['Yalnızca bir <code>forward</code> sayısını değiştir. Kare nereden açılıyor?', '<code>left</code>\'lerin birini <code>right</code> yap ve bir merdiven bul.', '<code>t.backward(50)</code> geri geri yürütür. Kaplumbağa bakış yönünü değiştiriyor mu?'],
+        dene: ['Yalnızca bir <code>forward</code> sayısını değiştir. Kare nereden açılıyor?' + C('Çizimin bittiği köşeden. Son kenar başlangıç noktasına artık denk gelmez; ya kısa kalır ya da onu geçer.'), '<code>left</code>\'lerin birini <code>right</code> yap ve bir merdiven bul.' + C('Ortadakini, yani 7. satırı değiştir: sola, sağa, sola dönünce basamaklar çıkar.'), '<code>t.backward(50)</code> geri geri yürütür. Kaplumbağa bakış yönünü değiştiriyor mu?' + C('Hayır. Yüzü aynı yöne bakar, yalnızca geri geri yürür. Yönü değiştiren komutlar <code>left</code> ve <code>right</code>.')],
         dikkat: '<code>forward</code> içindeki sayı adım, <code>left</code> içindeki sayı derecedir. İkisini karıştırınca kaplumbağa 150 derece dönüp kalır.',
         gorev: {
           metin: 'Bir <b>dikdörtgen</b> çiz: uzun kenarları kısa kenarlarının tam iki katı olsun ve kaplumbağa başladığı köşeye dönsün.',
@@ -60,10 +62,10 @@ kose = 5
 for x in range(kose):
     t.forward(120)
     t.left(360 / kose)`,
-        tahmin: { soru: '<code>kose = 36</code> yapıp adımı küçültürsen ne görürsün?', secenek: ['Karışık bir yumak', 'Neredeyse bir daire', 'Hata'], dogru: 1, neden: 'Her köşede yalnızca 10 derece dönünce kırıklar göze görünmez olur.' },
+        tahmin: { soru: '<code>kose = 36</code> yapıp adımı küçültürsen ne görürsün?', secenek: ['Karışık bir yumak', 'Neredeyse bir daire', 'Hata'], dogru: 1, yanlis: ['Yumak, dönüşlerin toplamı tam tura denk gelmeyince çıkar. Burada 36 dönüşün toplamı tam 360 derece.', '', '36 da 5 gibi bir sayı. Döngü bu kez 36 kez döner, o kadar.'], neden: 'Her köşede yalnızca 10 derece dönünce kırıklar göze görünmez olur.' },
         satirlar: [[4, 4, 'Köşe sayısı tek yerde duruyor; değiştirmesi kolay.'], [5, 5, 'Altındaki içeriden başlayan satırları <code>kose</code> kez yap. Satır <code>:</code> ile biter.'], [6, 7, 'Tekrarlanan iki satır. Başlarındaki 4 boşluk, "biz döngünün içindeyiz" demek.']],
         ayar: [{ ad: 'Köşe', bul: 'kose = ', tur: 'aralik', min: 3, max: 36 }, { ad: 'Kenar boyu', bul: 't.forward(', tur: 'aralik', min: 10, max: 150, adim: 5 }],
-        dene: ['<code>360 / kose</code> yerine <code>720 / kose</code> yaz, köşeyi 5 yap. Selam ver: yıldız.', '7 köşe ile 720 ve 1080\'i dene.', 'Son satırın başındaki boşlukları sil. Kaplumbağa neden düz gidiyor?'],
+        dene: ['<code>360 / kose</code> yerine <code>720 / kose</code> yaz, köşeyi 5 yap. Selam ver: yıldız.', '7 köşe ile 720 ve 1080\'i dene.', 'Son satırın başındaki boşlukları sil. Kaplumbağa neden düz gidiyor?' + C('<code>left</code> döngünün dışında kaldı. Kaplumbağa beş kez hiç dönmeden yürüyor, bütün yürüyüş bittikten sonra bir kez dönüyor.')],
         dikkat: 'Şeklin iç açısı ile kaplumbağanın dönüşü aynı şey değil. Üçgenin iç açısı 60 ama kaplumbağa köşede 120 döner.',
         gorev: {
           metin: 'Beş köşeli, kolları birbirini kesen bir <b>yıldız</b> çiz. Kaplumbağa her uçta 144 derece dönecek ve başladığı yere gelecek.',
@@ -100,10 +102,10 @@ for x in range(4):
     t.forward(140)
     t.left(90)
 t.end_fill()`,
-        tahmin: { soru: 'İçi ne zaman turuncuya boyanır?', secenek: ['Her kenar çizilirken azar azar', '<code>end_fill()</code> satırında', '<code>fillcolor</code> satırında'], dogru: 1, neden: 'Şekil bitmeden içinin neresi olduğu belli değildir; boya son satırda dökülür.' },
+        tahmin: { soru: 'İçi ne zaman turuncuya boyanır?', secenek: ['Her kenar çizilirken azar azar', '<code>end_fill()</code> satırında', '<code>fillcolor</code> satırında'], dogru: 1, yanlis: ['Kenarlar çizilirken şekil daha kapanmadı. Python içinin nerede biteceğini o sırada bilemez.', '', '<code>fillcolor</code> yalnızca boyanın rengini seçer: kovayı eline alırsın ama henüz dökmezsin.'], neden: 'Şekil bitmeden içinin neresi olduğu belli değildir; boya son satırda dökülür.' },
         satirlar: [[3, 3, 'Arka plan bütün ekranın işi; o yüzden <code>t</code> değil <code>turtle</code>.'], [5, 7, 'Kalemin rengi, boyanın rengi, kalemin kalınlığı.'], [9, 9, '"Buradan sonra yürüdüğüm yol sınırdır."'], [13, 13, '"Sınır bitti, içini boya."']],
         ayar: [{ ad: 'Çizgi', bul: 't.pencolor(', tur: 'secim', secenek: [['gold', '"gold"'], ['white', '"white"'], ['hotpink', '"hotpink"'], ['cyan', '"cyan"']] }, { ad: 'Boya', bul: 't.fillcolor(', tur: 'secim', secenek: [['orange', '"orange"'], ['crimson', '"crimson"'], ['limegreen', '"limegreen"'], ['orchid', '"orchid"']] }, { ad: 'Kalınlık', bul: 't.width(', tur: 'aralik', min: 1, max: 40 }],
-        dene: ['Karedeki 4 ile 90\'ı 5 ile 144 yap: içi dolu bir yıldız. Ortasına dikkat.', '<code>t.color("red", "yellow")</code> çizgi ve boyayı tek satırda değiştirir.', 'Renk adı yerine Türkçe yaz: "mavi". Python ne öneriyor?'],
+        dene: ['Karedeki 4 ile 90\'ı 5 ile 144 yap: içi dolu bir yıldız. Ortasına dikkat.' + C('Ortası boş kalır. Yıldızın çizgisi ortadaki beşgenin çevresini iki kez dolanır; boyama kuralı böyle yerleri dışarısı sayar.'), '<code>t.color("red", "yellow")</code> çizgi ve boyayı tek satırda değiştirir.', 'Renk adı yerine Türkçe yaz: "mavi". Python ne öneriyor?' + C('"blue" önerir. Bu Türkçe öneri ÇizgiKod\'a özel; bilgisayarına kurduğun Python yalnızca rengi tanımadığını söyler.')],
         dikkat: 'Renkler çizmeden <b>önce</b> seçilir. Çizdikten sonra kalemi değiştirmek eski çizgiyi boyamaz.',
         gorev: {
           metin: 'Uydurma bir ülkenin bayrağını tasarla: arka plan beyaz olmasın, içi dolu en az <b>iki şekil</b> bulunsun ve boyaları farklı olsun.',
@@ -137,7 +139,7 @@ t.end_fill()`,
       },
       {
         ad: 'Kalemi kaldır, yer değiştir',
-        fikir: ['Kağıtta gözü çizdikten sonra ağza geçerken kalemi kaldırırsın. Kaplumbağada bunun adı <code>penup()</code>, yeniden indirmenin adı <code>pendown()</code>.', '<code>goto(x, y)</code> onu doğrudan bir adrese yollar. Ekranın tam ortası (0, 0). İlk sayı sağa-sola, ikinci sayı yukarı-aşağı; eksiler sol ve aşağı.'],
+        fikir: ['Kâğıtta gözü çizdikten sonra ağza geçerken kalemi kaldırırsın. Kaplumbağada bunun adı <code>penup()</code>, yeniden indirmenin adı <code>pendown()</code>.', '<code>goto(x, y)</code> onu doğrudan bir adrese yollar. Ekranın tam ortası (0, 0). İlk sayı sağa-sola, ikinci sayı yukarı-aşağı; eksiler sol ve aşağı.'],
         model: [{ tur: 'havada' }, { tur: 'koordinat' }],
         kod: R`import turtle
 t = turtle.Pen()
@@ -155,7 +157,7 @@ t.goto(45, 40)
 t.dot(34, "teal")
 t.goto(0, -30)
 t.dot(60, "tomato")`,
-        tahmin: { soru: 'Daireden önce neden (0, -130) adresine gidiyoruz?', secenek: ['Daire kaplumbağanın üstünde başlayıp yukarı doğru dönüyor', 'Ekranın altı daha geniş', 'Python eksi sayı istiyor'], dogru: 0, neden: 'Kaplumbağa dairenin merkezinde değil, kenarında durur. 130 aşağıdan başlayınca merkez tam ortaya gelir.' },
+        tahmin: { soru: 'Daireden önce neden (0, -130) adresine gidiyoruz?', secenek: ['Daire, kaplumbağanın durduğu noktadan başlayıp yukarı kıvrılıyor', 'Ekranın altı daha geniş', 'Python eksi sayı istiyor'], dogru: 0, yanlis: ['', 'Ortadan üste de alta da 300 adım var. Dairenin çizilmeye hangi noktadan başladığını düşün.', 'Python artı sayıyı da kabul eder. Eksi burada yalnızca "ortanın altı" demek.'], neden: 'Kaplumbağa dairenin merkezinde değil, kenarında durur. 130 aşağıdan başlayınca merkez tam ortaya gelir.' },
         satirlar: [[3, 3, 'Hız: 1 en yavaş, 10 hızlı, 0 en hızlı.'], [5, 7, 'Kaldır, git, indir. Üçü çoğunlukla birlikte gezer.'], [8, 8, 'Yarıçapı 130 olan daire.'], [11, 12, '<code>dot</code> olduğu yere nokta basar; kalem havadayken de çalışır. Sayı noktanın çapı.']],
         ayar: [{ ad: 'Baş', bul: 't.circle(', tur: 'aralik', min: 40, max: 150, adim: 5 }, { ad: 'Burun', bul: 't.dot(', son: 1, tur: 'aralik', min: 10, max: 160, adim: 5 }],
         dene: ['Gözlerden birini <code>goto(-45, 70)</code> yap; şaşırmış bir yüz çıkar.', 'Gözlerin içine daha küçük beyaz noktalar koy.', '<code>t.write("Selam", font=("Arial", 24, "bold"))</code> ile yüzün altına yazı yaz.'],
@@ -201,7 +203,7 @@ for x in range(130):
     t.pencolor(renkler[x % 4])
     t.forward(x * 2)
     t.left(91)`,
-        tahmin: { soru: 'Açı tam 90 olsaydı?', secenek: ['Düz, köşeleri hizalı bir kare spiral', 'Daire', 'Hiçbir şey çizilmez'], dogru: 0, neden: 'O bir dereceyi kaldırınca kayma da kalmaz; köşeler üst üste dizilir.' },
+        tahmin: { soru: 'Açı tam 90 olsaydı?', secenek: ['Düz, köşeleri hizalı bir kare spiral', 'Daire', 'Hiçbir şey çizilmez'], dogru: 0, yanlis: ['', 'Daire için her adımda azıcık dönmek gerekir. 90 derece ise keskin bir köşe.', 'Kaplumbağa yine ilerliyor ve kalemi kâğıtta. Açı değişince yalnızca köşeler değişir.'], neden: 'O bir dereceyi kaldırınca kayma da kalmaz; köşeler üst üste dizilir.' },
         satirlar: [[3, 3, 'En yüksek hız. 130 çizgiyi seyretmek yoksa uzun sürer.'], [6, 6, 'Dört renk, tek bir listede.'], [8, 8, 'x\'in 4\'e bölümünden kalan hep 0, 1, 2 ya da 3 olur: listedeki dört sıra numarası.'], [9, 9, 'x büyüdükçe çizgi uzar. Spirali açan satır bu.'], [10, 10, 'Bir derecelik "hata", bütün desenin sebebi.']],
         ayar: [{ ad: 'Açı', bul: 't.left(', tur: 'aralik', min: 1, max: 179 }, { ad: 'Çizgi sayısı', bul: 'range(', tur: 'aralik', min: 10, max: 200, adim: 5 }, { ad: 'Uzama', bul: 'x * ', tur: 'aralik', min: 0.5, max: 4, adim: 0.5 }],
         dene: ['Açıyı 59, 121, 144, 179 yap. Hangisi sana göre en güzeli?', '<code>t.forward(x * 2)</code> yerine <code>t.circle(x)</code> yaz.', 'Döngünün sonuna <code>t.width(x / 40 + 1)</code> ekle; çizgi dışa doğru kalınlaşır.', 'En alta, döngünün içine bir de <code>t.left(90)</code> koy: lastik bant topu.'],

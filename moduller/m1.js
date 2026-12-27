@@ -1,7 +1,9 @@
 /* Modül 1 — Python'a İlk Adım */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 1, ad: 'Python\'a İlk Adım', renk: '#FFC2D1', kisa: 'Yazı yazdır, soru sor, saçmala', rozet: 'İlk Sözler',
     ozet: 'Bilgisayara cümle kurmayı burada öğreniyorsun: yazdırmak, sormak, cevabı aklında tutmak.',
@@ -15,10 +17,10 @@
 print("Çayı demle.")
 print("Bardağa dök.")
 print("Afiyet olsun!")`,
-        tahmin: { soru: '3. satırla 2. satırın yerini değiştirsen ne olur?', secenek: ['Hata verir', 'Önce boş bardağa çay dökülür', 'Python sırayı düzeltir'], dogru: 1, neden: 'Python sıranın anlamlı olup olmadığına bakmaz. Ne yazdıysan o sırayla yapar.' },
+        tahmin: { soru: '3. satırla 2. satırın yerini değiştirsen ne olur?', secenek: ['Hata verir', 'Çay demlenmeden bardağa dökülür', 'Python sırayı düzeltir'], dogru: 1, yanlis: ['Satırların her biri hâlâ doğru yazılmış. Python yazım yanlışında durur, sıra tuhaf diye durmaz.', '', 'Python çayın nasıl demlendiğini bilmez. Listeyi nasıl bıraktıysan öyle uygular.'], neden: 'Python sıranın anlamlı olup olmadığına bakmaz. Ne yazdıysan o sırayla yapar.' },
         satirlar: [[1, 1, '<code>print</code>, parantez ve tırnak: üçü birlikte "bunu ekrana yaz" demek.'], [2, 3, 'Her <code>print</code> yeni bir satırdan başlar.'], [4, 4, 'Son satır bitince program da biter.']],
         ayar: [{ ad: 'İlk satır', bul: 'print(', tur: 'secim', secenek: [['Su', '"Suyu ısıt."'], ['Süt', '"Sütü ısıt."'], ['Lav', '"Lavı ısıt."']] }],
-        dene: ['Bir satırı sil. Kalanlar bozulmadan çalışıyor mu?', 'Araya <code>print()</code> koy; içi boş olunca ne yazdığını gör.', 'Kendi tarifini yaz: ayran, tost, uzay gemisi… sana kalmış.'],
+        dene: ['Bir satırı sil. Kalanlar bozulmadan çalışıyor mu?' + C('Evet, bozulmadan çalışır. Her satır kendi başına bir komuttur; Python eksilen adımı fark etmez.'), 'Araya <code>print()</code> koy; içi boş olunca ne yazdığını gör.' + C('Boş bir satır. Yazacak bir şey yok ama <code>print</code> yine de alt satıra geçer.'), 'Kendi tarifini yaz: ayran, tost, uzay gemisi… sana kalmış.'],
         dikkat: 'Açtığın her parantezi ve tırnağı kapat. Biri eksik kalırsa Python o satırda durur ve hangisinin eksik olduğunu söyler.',
         gorev: {
           metin: 'Roket kalkacak ama geri sayım karışmış. Satırları düzelt; ekranda sırayla <code>3</code>, <code>2</code>, <code>1</code> ve <code>Kalkış!</code> yazsın.',
@@ -42,10 +44,10 @@ print("Kalkış!")`,
 print(7 + 5)
 print("Toplam:", 7 + 5)
 print("ha" * 4)`,
-        tahmin: { soru: 'İlk satır ekrana ne yazar?', secenek: ['12', '7 + 5', 'Hiçbir şey'], dogru: 1, neden: 'Tırnağın içindeki her şey, sayılar bile, düz yazıdır.' },
+        tahmin: { soru: 'İlk satır ekrana ne yazar?', secenek: ['12', '7 + 5', 'Hiçbir şey'], dogru: 1, yanlis: ['12, tırnaksız yazılan 2. satırın sonucu. İlk satırda işlem tırnağın içinde duruyor.', '', 'Tırnak yazıyı gizlemez, yalnızca hesaplanmasını önler. <code>print</code> içindekini yine yazar.'], neden: 'Tırnağın içindeki her şey, sayılar bile, düz yazıdır.' },
         satirlar: [[1, 1, 'Tırnaklı: aynen yazılır.'], [2, 2, 'Tırnaksız: hesaplanır, sonucu yazılır.'], [3, 3, 'Virgülle iki şeyi yan yana yazdırırsın; araya boşluğu <code>print</code> kendisi koyar.'], [4, 4, '<code>*</code> çarpma demek. Metinde "o kadar kez" anlamına gelir.']],
         ayar: [{ ad: 'Kaç kez ha', bul: '"ha" * ', tur: 'aralik', min: 0, max: 30 }],
-        dene: ['Kahkahanın sonuna <code>+ "!"</code> ekle.', '<code>print(100 / 4)</code> dene. Sonuç neden 25 değil de 25.0 yazıyor?', 'Tırnak içindeki <code>7 + 5</code> yerine <code>7 + 5 = 1000</code> yaz. Python itiraz edecek mi?'],
+        dene: ['Kahkahanın sonuna <code>+ "!"</code> ekle.', '<code>print(100 / 4)</code> dene. Sonuç neden 25 değil de 25.0 yazıyor?' + C('Çünkü <code>/</code> sonuç tam çıksa bile hep ondalıklı sayı verir. Tam sayı istersen <code>100 // 4</code> yaz.'), 'Tırnak içindeki <code>7 + 5</code> yerine <code>7 + 5 = 1000</code> yaz. Python itiraz edecek mi?' + C('Etmez. Tırnağın içi onun için yalnızca yazıdır, doğru olup olmadığına bakmaz.')],
         dikkat: 'Metnin içinde tırnak kullanacaksan dışına ötekinden koy: <code>\'Dedem "olur mu öyle şey" dedi\'</code>',
         gorev: {
           metin: 'Ekrana <code>Bir günde 1440 dakika var.</code> yazdır. Ama 1440\'ı sen yazma; saat ve dakikayı çarpıp Python\'a hesaplat.',
@@ -57,7 +59,7 @@ print("ha" * 4)`,
       },
       {
         ad: 'Harflerden resim',
-        fikir: ['Ekran kartları resim göstermeyi bilmeden önce insanlar resimleri klavyedeki işaretlerle yapıyordu. Boşluk da bir işarettir: şekli sağa iten şey odur.', 'Uzun sıraları elle saymak yerine <code>"*" * 7</code> yaz, saymayı Python yapsın.'],
+        fikir: ['Ekranların yalnızca yazı gösterebildiği yıllarda insanlar resimleri klavyedeki işaretlerle yapıyordu. Boşluk da bir işarettir: şekli sağa iten şey odur.', 'Uzun sıraları elle saymak yerine <code>"*" * 7</code> yaz, saymayı Python yapsın.'],
         model: { tur: 'izgara', o: { d: [' *  * ', '******', '* ** *', '******', ' **** '] } },
         kod: R`harf = "*"
 print("    " + harf * 1)
@@ -65,10 +67,10 @@ print("   " + harf * 3)
 print("  " + harf * 5)
 print(" " + harf * 7)
 print("    " + "|")`,
-        tahmin: { soru: 'Her satırdaki boşluk sayısı neden azalıyor?', secenek: ['Ağaç ortada dursun diye', 'Python boşluk sevmediği için', 'Yıldızlar daha hızlı yazılsın diye'], dogru: 0, neden: 'Yıldızlar 2 artarken boşluk 1 azalıyor; böylece iki yan eşit kalıyor.' },
+        tahmin: { soru: 'Her satırdaki boşluk sayısı neden azalıyor?', secenek: ['Ağaç ortada dursun diye', 'Python boşluk sevmediği için', 'Yıldızlar daha hızlı yazılsın diye'], dogru: 0, yanlis: ['', 'Boşluk da öteki işaretler gibi bir işaret. Python onu yıldızdan ayırmaz, kaç tane koyduysan o kadar yazar.', 'Yazma hızı boşluk sayısına bağlı değil. Boşluğun işi, yıldızları sağa itmek.'], neden: 'Yıldızlar 2 artarken boşluk 1 azalıyor; böylece iki yan eşit kalıyor.' },
         satirlar: [[1, 1, '<code>harf</code> artık yıldızın takma adı. Bir yerde değiştirince her yerde değişir.'], [2, 5, 'Boşluklar + yıldızlar. Metinler <code>+</code> ile uç uca eklenir.'], [6, 6, 'Gövde.']],
         ayar: [{ ad: 'Yaprak', bul: 'harf = ', tur: 'secim', secenek: [['*', '"*"'], ['o', '"o"'], ['#', '"#"'], ['♥', '"♥"'], ['^', '"^"']] }, { ad: 'Gövde', bul: '"    " + ', son: 1, tur: 'secim', secenek: [['ince', '"|"'], ['kök', '"W"'], ['saksı', '"U"']] }],
-        dene: ['Ağaca <code>harf * 9</code> yapraklı bir kat daha ekle. Kaç boşluk gerekir?', 'Aynı ağacı iki kez alt alta yazdır; daha uzun bir çam olur.', '<code>print("-" * 30)</code> ile zemin çiz.'],
+        dene: ['Ağaca <code>harf * 9</code> yapraklı bir kat daha ekle. Kaç boşluk gerekir?' + C('Hiç gerekmez. 7 yıldızda 1 boşluk vardı; yıldız 2 artınca boşluk 1 azalır, geriye 0 kalır.'), 'Aynı ağacı iki kez alt alta yazdır; daha uzun bir çam olur.', '<code>print("-" * 30)</code> ile zemin çiz.'],
         dikkat: 'Şeklin kayıyorsa boşlukları say. Boşluklar da tırnağın içinde olmalı.',
         gorev: {
           metin: 'Bir hediye kutusu çiz: 10 karakter genişliğinde, en az 4 satır. İlk ve son satır <code>+--------+</code>, aradakiler <code>|</code> ile başlayıp <code>|</code> ile bitsin. En az bir yerde <code>*</code> ile tekrar kullan.',
@@ -91,10 +93,10 @@ print("Merhaba", isim)
 print(isim, isim, isim)
 print("Görüşürüz, " + isim + "!")`,
         girdi: ['Ece'],
-        tahmin: { soru: '2. satırda <code>isim</code> yerine <code>"isim"</code> yazsan ne görürsün?', secenek: ['Merhaba Ece', 'Merhaba isim', 'Program tekrar sorar'], dogru: 1, neden: 'Tırnak koyunca değişken olmaktan çıkar, dört harflik düz yazı olur.' },
+        tahmin: { soru: '2. satırda <code>isim</code> yerine <code>"isim"</code> yazsan ne görürsün?', secenek: ['Merhaba Ece', 'Merhaba isim', 'Program tekrar sorar'], dogru: 1, yanlis: ['Ece, tırnaksız <code>isim</code> yazınca gelir. Tırnak, Python\'a "bunun anlamını düşünme" der.', '', 'Soruyu yalnızca <code>input</code> sorar, o da 1. satırda kaldı. 2. satırın işi yazmak.'], neden: 'Tırnak koyunca değişken olmaktan çıkar, dört harflik düz yazı olur.' },
         satirlar: [[1, 1, 'Soruyu yazar, cevabı bekler, gelen cevaba <code>isim</code> adını takar.'], [2, 3, 'Tırnaksız <code>isim</code>: cevabın kendisi.'], [4, 4, '<code>+</code> boşluk koymaz. Bu yüzden ünlem isme yapışık.']],
         ayar: [{ ad: 'Soru', bul: 'input(', tur: 'secim', secenek: [['Ad', '"Adın ne? "'], ['Lakap', '"Lakabın ne? "'], ['Kedi', '"Kedinin adı ne? "']] }],
-        dene: ['Çalıştırınca hiçbir şey yazmadan Enter\'a bas. Program küstü mü?', 'İkinci bir soru ekle: <code>renk = input("En sevdiğin renk? ")</code>', 'Soru metninin sonundaki boşluğu sil; cevabın soruya yapışıyor.'],
+        dene: ['Çalıştırınca hiçbir şey yazmadan Enter\'a bas. Program küstü mü?' + C('Küsmez. Boş bırakmak da bir cevaptır: <code>isim</code> içinde hiç harfi olmayan bir metin durur ve ekranda yalnızca "Merhaba" görünür.'), 'İkinci bir soru ekle: <code>renk = input("En sevdiğin renk? ")</code>', 'Soru metninin sonundaki boşluğu sil; cevabın soruya yapışıyor.'],
         dikkat: '<code>isim</code>, <code>Isim</code> ve <code>ısım</code> Python için üç ayrı ad. Nasıl başladıysan öyle devam et.',
         gorev: {
           metin: 'Program önce kişinin adını, sonra en sevdiği yemeği sorsun. Ardından ikisini <b>aynı cümlede</b> kullansın. Örnek: <code>Ada için kocaman bir tabak mantı!</code>',
@@ -123,10 +125,10 @@ print("Dün", yer, "tarafında", sifat, "bir", hayvan, "gördüm.")
 print("Bana bakıp 'Ödevini yaptın mı?' dedi.")
 print("Haklıydı ama", hayvan, "bunu nereden biliyordu?")`,
         girdi: ['ahtapot', 'uykulu', 'kantin'],
-        tahmin: { soru: 'Python 1. ve 2. satırda ne yapar?', secenek: ['Ekrana yazar', 'Hiçbir şey yapmaz, geçer', 'Hikâyenin adını kaydeder'], dogru: 1, neden: '# işaretinden satır sonuna kadar her şey insanlar içindir.' },
+        tahmin: { soru: 'Python 1. ve 2. satırda ne yapar?', secenek: ['Ekrana yazar', 'Hiçbir şey yapmaz, geçer', 'Hikâyenin adını kaydeder'], dogru: 1, yanlis: ['Ekrana yazmak için <code>print</code> gerekir. Bu satırların başında <code>#</code> var, <code>print</code> yok.', '', 'Bir şeyi saklamak için ona <code>=</code> ile ad takarsın. <code>#</code> ile başlayan satırdan Python hiçbir şey saklamaz.'], neden: '# işaretinden satır sonuna kadar her şey insanlar içindir.' },
         satirlar: [[1, 2, 'Yorum satırları: insanlara not.'], [3, 5, 'Üç soru, üç cevap, üç ad.'], [7, 7, 'Sorularla hikâye arasına boş bir satır.'], [8, 10, 'Adlar cümlenin içine dağıtılıyor. Aynı adı iki kez kullanmak serbest.']],
         ayar: [{ ad: 'Hayvanın sorusu', bul: 'print("Bana bakıp ', tur: 'satir', secenek: [['ödev', '\'Ödevini yaptın mı?\' dedi.")'], ['harita', '\'Deniz ne tarafta?\' dedi.")'], ['tost', '\'Tostundan ısırabilir miyim?\' dedi.")']] }],
-        dene: ['Soruları değiştirmeden hikâyeyi baştan yaz. Aynı kelimelerle korku hikâyesi çıkar mı?', 'Bir soruyu sil ama hikâyede kullanmaya devam et. Python hangi satırda yakalıyor?', 'Makineyi bir arkadaşına çalıştır, hikâyeyi en son göster.'],
+        dene: ['Soruları değiştirmeden hikâyeyi baştan yaz. Aynı kelimelerle korku hikâyesi çıkar mı?', 'Bir soruyu sil ama hikâyede kullanmaya devam et. Python hangi satırda yakalıyor?' + C('Soruyu sildiğin satırda değil, o adı ilk kullandığın hikâye satırında. Python adı ancak lazım olunca arar ve bulamayınca <b>NameError</b> verir.'), 'Makineyi bir arkadaşına çalıştır, hikâyeyi en son göster.'],
         dikkat: 'Bir adı kullanmadan önce ona değer vermiş olmalısın. Hikâye satırı soruların üstünde olursa Python o adı henüz tanımaz.',
         gorev: {
           metin: 'Kendi hikâye makineni yaz: en az <b>5 kelime</b> sorsun, beşini de hikâyede kullansın. En üste de <code>#</code> ile hikâyenin adını not düş.',

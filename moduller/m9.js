@@ -1,7 +1,9 @@
 /* Modül 9 — Hata Ayıklama ve Mini Proje Atölyesi */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 9, ad: 'Hata Avı ve Atölye', renk: '#EFE98A', kisa: 'Böcek yakala, Pong yap, kendi projen', rozet: 'Usta Çırak',
     ozet: 'Hatayı okumayı, yakalamayı ve küçük parçalarla büyük bir oyun kurmayı bilen, istediği projeye başlayabilir.',
@@ -18,7 +20,7 @@ print("Toplam", len(isimler), "kişi")
 print("Listenin sonu:", isimler[3])
 print("Bitti")`,
         hatali: true,
-        tahmin: { soru: 'Program durmadan önce ekrana kaç satır yazar?', secenek: ['0', '2', '4'], dogru: 1, neden: 'Python hatalı satıra kadar her şeyi yapar. Çıktının nerede kesildiği de bir ipucudur.' },
+        tahmin: { soru: 'Program durmadan önce ekrana kaç satır yazar?', secenek: ['0', '2', '4'], dogru: 1, yanlis: ['Yazım yanlışı olsaydı 0 doğru olurdu, program hiç başlamazdı. Buradaki hata çalışırken çıkıyor.', '', '4, bütün <code>print</code> satırlarının sayısı. Python hatalı satırda durur, altına geçmez.'], neden: 'Python hatalı satıra kadar her şeyi yapar. Çıktının nerede kesildiği de bir ipucudur.' },
         satirlar: [[1, 1, 'Üç isim: sıra numaraları 0, 1, 2.'], [5, 5, '3 numaralı sıra yok. Doğrusu <code>isimler[2]</code> ya da <code>isimler[-1]</code>.'], [6, 6, 'Buraya hiç ulaşılmıyor.']],
         ayar: [{ ad: 'Sıra numarası', bul: 'sonu:", isimler[', tur: 'aralik', min: -4, max: 4 }],
         dene: ['Bir tırnağı sil: <b>SyntaxError</b>, cümle yarım kalmış demek. Program hiç başlamaz.', '<code>pirnt</code> yaz: <b>NameError</b>, tanımadığım bir ad.', '<code>"3" + 4</code> yaz: <b>TypeError</b>, bu iki tür birlikte olmaz.', 'Girinti boşluklarını boz: <b>IndentationError</b>.'],
@@ -58,10 +60,10 @@ for n in notlar:
 
 ortalama = toplam / len(notlar)
 print("Ortalama:", ortalama)`,
-        tahmin: { soru: 'Doğru ortalama kaç olmalıydı?', secenek: ['80', '23.3', '70'], dogru: 0, neden: '(80 + 90 + 70) / 3 = 80. Sonucu kabaca bilmek, yanlışı fark etmenin ilk şartı.' },
+        tahmin: { soru: 'Doğru ortalama kaç olmalıydı?', secenek: ['80', '23.3', '70'], dogru: 0, yanlis: ['', '23.3, böcekli programın bulduğu sayı: yalnızca son notu 3\'e bölüyor.', '70 yalnızca son not. Ortalama için üç notu toplayıp 3\'e bölmek gerekir.'], neden: '(80 + 90 + 70) / 3 = 80. Sonucu kabaca bilmek, yanlışı fark etmenin ilk şartı.' },
         satirlar: [[5, 5, 'Böcek burada: eski toplamın üstüne yazıyor.'], [6, 6, 'İz satırı. İşin bitince silersin.'], [8, 9, 'Bu satırlar suçsuz; ellerine yanlış sayı geliyor.']],
         ayar: [{ ad: '5. satır', bul: '    toplam = ', tur: 'satir', secenek: [['n', 'n'], ['toplam + n', 'toplam + n'], ['toplam * n', 'toplam * n']] }],
-        dene: ['Sürgü yerine kendin düzelt: <code>toplam = toplam + n</code>', '"Adım adım" ile çalıştır. Değişkenlere bak ve her satırdan önce ne olacağını sesli söyle.', '<code>toplam = 0</code> satırını döngünün içine al. Yeni böceğin adını sen koy.'],
+        dene: ['Sürgü yerine kendin düzelt: <code>toplam = toplam + n</code>', '"Adım adım" ile çalıştır. Değişkenlere bak ve her satırdan önce ne olacağını sesli söyle.', '<code>toplam = 0</code> satırını döngünün içine al. Yeni böceğin adını sen koy.' + C('Toplam her turda sıfırlanır, geriye yine yalnızca son not kalır: 70. Sayaçlar ve toplamlar döngüden önce bir kez kurulur.')],
         dikkat: 'Rastgele değişiklik yapıp "belki düzelir" demek böceği saklar. Bir tahmin kur, tek şeyi değiştir, yeniden çalıştır.',
         gorev: {
           metin: 'Altıgen çizmesi gereken bu program hata vermeden <b>yanlış</b> çiziyor. İki böcek var. Bul, düzelt; şekil kapansın ve her kenar 100 adım olsun.',
@@ -129,11 +131,11 @@ while devam:
 
 pygame.quit()`,
         canli: true,
-        tahmin: { soru: 'Raket koşulundaki <code>hizy > 0</code> ne işe yarıyor?', secenek: ['Topu hızlandırıyor', 'Yalnızca aşağı inerken sektiriyor', 'Puanı artırıyor'], dogru: 1, neden: 'Olmasaydı top raketin içindeyken her karede yön değiştirir, raketin üstünde titrerdi.' },
+        tahmin: { soru: 'Raket koşulundaki <code>hizy > 0</code> ne işe yarıyor?', secenek: ['Topu hızlandırıyor', 'Yalnızca aşağı inerken sektiriyor', 'Puanı artırıyor'], dogru: 1, yanlis: ['Bu satır hizy\'yi değiştirmiyor, ona bir soru soruyor: "Top aşağı mı iniyor?"', '', 'Puanı artıran, altındaki <code>puan = puan + 1</code>. Bu koşul yalnızca o satıra ne zaman gelineceğini seçiyor.'], neden: 'Olmasaydı top raketin içindeyken her karede yön değiştirir, raketin üstünde titrerdi.' },
         satirlar: [[8, 9, 'İki dikdörtgen: x, y, genişlik, yükseklik. Kenarlarını (<code>left</code>, <code>bottom</code>…) kendileri biliyor.'], [20, 20, 'Raketin ortası farenin x\'inde.'], [28, 30, 'Çarpışma: iki dikdörtgen üst üste mi?'], [31, 32, 'Kaçan top yukarıdan yeniden gelir.'], [37, 37, 'Yazıyı önce resme çevir (<code>render</code>), sonra ekrana bas (<code>blit</code>).']],
         ayar: [{ ad: 'Raket eni', bul: 'pygame.Rect(240, 410, ', tur: 'aralik', min: 30, max: 300, adim: 10 }, { ad: 'Topun hızı', bul: 'hizy = ', tur: 'aralik', min: 2, max: 14 }],
         dene: ['Her vuruşta biraz hızlansın: <code>hizy = -hizy - 0.3</code>. Rect tam sayıyla çalışır, küçük değişimler birkaç vuruşta hissedilir.', 'Raket her 5 puanda daralsın: <code>raket.width = max(40, 120 - puan * 4)</code>', 'İkinci bir top ekle. Kopyalamak yerine bir sınıf yazmak daha kolay gelebilir.'],
-        dikkat: 'Yeni özelliği eklemeden önce çalışan sürümü sakla. "Atölyeye gönder" ile bir kopyasını ayırabilirsin.',
+        dikkat: 'Yeni özelliği eklemeden önce çalışan sürümü sakla. "Atölyeye gönder" düğmesiyle bir kopyasını ayırabilirsin.',
         gorev: {
           metin: 'Pong\'a <b>can</b> ekle. Oyuncu 3 canla başlasın (<code>can = 3</code>), kaçan her top bir can götürsün. Can bitince top dursun ve ekranda <code>Oyun bitti</code> yazsın.',
           baslangic: R`import pygame
@@ -291,7 +293,7 @@ while devam:
 
 pygame.quit()`,
         canli: true,
-        tahmin: { soru: '<code>if cikan > 0:</code> kontrolü olmasaydı ilk karede ne olurdu?', secenek: ['Hiçbir şey', 'ZeroDivisionError', 'Yüzde 100 yazardı'], dogru: 1, neden: 'Henüz hiç balon çıkmadı: 0 / 0. Bölmeden önce sormak iyi alışkanlık.' },
+        tahmin: { soru: '<code>if cikan > 0:</code> kontrolü olmasaydı ilk karede ne olurdu?', secenek: ['Hiçbir şey', 'ZeroDivisionError', 'Yüzde 100 yazardı'], dogru: 1, yanlis: ['Yüzde hesabında cikan\'a bölünüyor ve ilk karede cikan 0. 3. durakta kişi sayısını 0 yapınca ne olmuştu?', '', 'Yüzde 100 için en az bir balonun çıkıp patlaması gerekir. Henüz hiç balon yok.'], neden: 'Henüz hiç balon çıkmadı: 0 / 0. Bölmeden önce sormak iyi alışkanlık.' },
         satirlar: [[22, 22, 'Hazır "pop" sesi.'], [32, 36, 'Dokunulan yer hangi balonların içinde? Bul, patlat, çal, say.'], [39, 41, 'Her karede 45\'te 1 olasılık: saniyede birden biraz fazla balon.'], [46, 48, 'Yüzde hesabı ve yazı.']],
         ayar: [{ ad: 'Seyreklik', bul: 'randint(1, ', tur: 'aralik', min: 5, max: 120, adim: 5 }, { ad: 'En hızlı balon', bul: 'randint(2, ', tur: 'aralik', min: 2, max: 15 }],
         dene: ['Küçük balon daha çok puan getirsin.', 'Puan arttıkça balonlar sıklaşsın: 45 yerine <code>max(10, 45 - patlayan)</code>', '30 saniye sonunda oyunu bitir: <code>pygame.time.get_ticks()</code> geçen milisaniyeyi verir.'],
@@ -446,10 +448,10 @@ for n in range(8):
     x = random.randint(-260, 200)
     y = random.randint(180, 260)
     cizimlerim.yildiz(x, y, 25, "steelblue")`,
-        tahmin: { soru: '<code>cicek(...)</code> neden tek başına değil, <code>cizimlerim.cicek(...)</code> diye çağrılıyor?', secenek: ['Hangi dosyadaki cicek olduğu belli olsun diye', 'Uzun yazmak daha hızlı', 'Türkçe olduğu için'], dogru: 0, neden: 'Başka bir modülde de cicek olabilir. Nokta, "şu çekmecedeki" demek. <code>from cizimlerim import cicek</code> yazarsan kısa adıyla da kullanırsın.' },
+        tahmin: { soru: '<code>cicek(...)</code> neden tek başına değil, <code>cizimlerim.cicek(...)</code> diye çağrılıyor?', secenek: ['Hangi dosyadaki cicek olduğu belli olsun diye', 'Uzun yazmak daha hızlı', 'Türkçe olduğu için'], dogru: 0, yanlis: ['', 'Adın uzunluğu programı hızlandırmaz. Noktadan önceki sözcük ne söylüyor, ona bak.', '<code>turtle.bgcolor</code> da böyle yazılıyor, onun Türkçeyle ilgisi yok. Noktadan önce hep bir modülün adı var.'], neden: 'Başka bir modülde de cicek olabilir. Nokta, "şu çekmecedeki" demek. <code>from cizimlerim import cicek</code> yazarsan kısa adıyla da kullanırsın.' },
         satirlar: [[3, 3, 'Kendi dosyan. <code>.py</code> yazılmaz.'], [7, 9, 'Hazır komutlar; nasıl çizildiği öteki dosyanın derdi. Son sayı yaprak sayısı, vermezsen 8.'], [11, 14, 'Modüldeki başka bir komut, bir döngünün içinde.']],
         ayar: [{ ad: 'Soldaki çiçek', bul: 'cicek(-150, 80, ', tur: 'aralik', min: 20, max: 170, adim: 10 }, { ad: 'Yıldız', bul: 'range(', tur: 'aralik', min: 0, max: 40 }],
-        dene: ['Editörün üstündeki <b>cizimlerim.py</b> sekmesine bak: modülün içi orada.', 'Atölye\'de bir dosyayı adıyla kaydet, başka bir dosyadan <code>import</code> et.', 'Programı indir, Rehber\'deki "Gerçek Python" bölümüne göre bilgisayarında çalıştır.'],
+        dene: ['Düzenleyicinin üstündeki <b>cizimlerim.py</b> sekmesine bak: modülün içi orada.', 'Atölye\'de bir dosyayı adıyla kaydet, başka bir dosyadan <code>import</code> et.', 'Programı indir, Rehber\'deki "Gerçek Python" bölümüne göre bilgisayarında çalıştır.'],
         dikkat: 'Modülle programın aynı klasörde durmalı. Dosyana <code>turtle.py</code> ya da <code>random.py</code> adını verme; Python kendi modülü yerine seninkini açar.',
         gorev: {
           metin: '<b>Bitirme projen.</b> Konu serbest: çizim, oyun, hikâye. Şartlar: en az 15 satır, en az bir <code>def</code>, bir döngü, bir <code>if</code>, bir de <code>random</code> kullanımı. Hatasız çalışsın ve bir şey göstersin.',

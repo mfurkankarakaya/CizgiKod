@@ -89,7 +89,7 @@ def kaleydoskop(x, y):
 
 turtle.onscreenclick(kaleydoskop)
 turtle.mainloop()` },
-    { ad: 'Fraktal ağaç', not: 'Kendini çağıran bir fonksiyon. Meydan okuma sevenlere.', modul: 7, kod: R`import turtle
+    { ad: 'Fraktal ağaç', not: 'Kendini çağıran bir fonksiyon. Zor olanı sevenlere.', modul: 7, kod: R`import turtle
 import random
 t = turtle.Pen()
 t.speed(0)

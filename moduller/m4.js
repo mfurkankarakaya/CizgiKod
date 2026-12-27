@@ -1,7 +1,9 @@
 /* Modül 4 — Döngüler */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 4, ad: 'Döngüler', renk: '#BCD0FF', kisa: 'for, while ve iç içe tekrar', rozet: 'Tekrar Tekrar',
     ozet: 'Bilgisayarın en iyi yaptığı iş sıkılmadan tekrar etmektir. Sana düşen, neyin kaç kez tekrarlanacağını söylemek.',
@@ -21,10 +23,10 @@ for x in range(4):
     t.left(90)
 
 print("Gül hazır!")`,
-        tahmin: { soru: '"Gül hazır!" kaç kez yazar?', secenek: ['1', '4', '0'], dogru: 0, neden: 'O satır en soldan başlıyor, yani döngünün dışında. Döngü bitince bir kez çalışır.' },
+        tahmin: { soru: '"Gül hazır!" kaç kez yazar?', secenek: ['1', '4', '0'], dogru: 0, yanlis: ['', '4 olması için <code>print</code> satırının da içeriden başlaması gerekirdi.', 'Döngü bitince program bitmez; altındaki satırdan devam eder.'], neden: 'O satır en soldan başlıyor, yani döngünün dışında. Döngü bitince bir kez çalışır.' },
         satirlar: [[6, 6, 'Kaç tur döneceği ve satır sonunda <code>:</code> işareti.'], [7, 8, 'Döngünün gövdesi: 4 boşluk içeride. Daire çiz, biraz dön.'], [10, 10, 'Girinti bitti, döngü de bitti.']],
         ayar: [{ ad: 'Tur', bul: 'range(', tur: 'aralik', min: 1, max: 36 }, { ad: 'Dönüş', bul: 't.left(', tur: 'aralik', min: 5, max: 180, adim: 5 }],
-        dene: ['Altı yapraklı gül için iki sayıyı birden değiştirmelisin. Hangi ikisi? (360\'ı hatırla.)', '<code>print</code> satırının başına 4 boşluk koy, çıktıyı say.', '<code>t.left(360 / 12)</code> ve <code>range(12)</code> yap; 12\'yi tek yerde tutmak için bir değişken kullan.'],
+        dene: ['Altı yapraklı gül için iki sayıyı birden değiştirmelisin. Hangi ikisi? (360\'ı hatırla.)' + C('<code>range(6)</code> ve <code>t.left(60)</code>. Altı yaprak bir tam turu paylaşır: 360 / 6 = 60. Yalnız birini değiştirirsen yapraklar üst üste biner ya da çiçek yarım kalır.'), '<code>print</code> satırının başına 4 boşluk koy, çıktıyı say.' + C('4 kez yazar. Satır artık döngünün gövdesinde, her turda yeniden çalışıyor.'), '<code>t.left(360 / 12)</code> ve <code>range(12)</code> yap; 12\'yi tek yerde tutmak için bir değişken kullan.'],
         dikkat: 'Girintisi kayan satır döngüden düşer. Program hata vermez, yalnızca beklediğinden farklı davranır; bu yüzden fark etmesi zordur.',
         gorev: {
           metin: 'Bu kod doğru çiziyor ama 14 satır. Çizim <b>aynı kalsın</b>, kodu en çok 6 satıra indir (boş satırlar sayılmaz).',
@@ -64,10 +66,10 @@ for x in range(10, 131, 10):
     t.pencolor("teal")
     t.circle(x)
     print("Yarıçap:", x)`,
-        tahmin: { soru: '131 yerine 130 yazsan son dairenin yarıçapı kaç olur?', secenek: ['130', '120', '129'], dogru: 1, neden: 'range bitiş sayısına gelmeden durur. 130\'u istiyorsan bitişi 131 yaparsın.' },
+        tahmin: { soru: '131 yerine 130 yazsan son dairenin yarıçapı kaç olur?', secenek: ['130', '120', '129'], dogru: 1, yanlis: ['range bitiş sayısını vermez. 130 bitiş olunca listeye giremez.', '', 'x 10, 20, 30 diye onar onar büyür. 129 bu basamakların hiçbirine denk gelmez.'], neden: 'range bitiş sayısına gelmeden durur. 130\'u istiyorsan bitişi 131 yaparsın.' },
         satirlar: [[6, 6, '10, 20, 30 … 130.'], [8, 8, 'x her turda büyüdüğü için daireler de büyür. Hepsi aynı noktadan başlar.'], [9, 9, 'Çizerken yazdırmak, x\'in ne olduğunu görmenin en kolay yolu.']],
         ayar: [{ ad: 'Başlangıç', bul: 'range(', tur: 'aralik', min: 0, max: 60, adim: 5 }, { ad: 'Adım', bul: /range\(-?\d+, -?\d+, /, tur: 'aralik', min: 5, max: 40, adim: 5 }],
-        dene: ['Renkler listesi yapıp <code>renkler[x % 3]</code> dene. Neden hep aynı rengi alıyor olabilir? x\'leri 3\'e böl.', '<code>range(130, 0, -10)</code> yaz: sayılar geriye gider.', '<code>for harf in "PYTHON":</code> yaz ve harfi yazdır. for yalnızca sayılarda dolaşmaz.'],
+        dene: ['Beş renkli bir <code>renkler</code> listesi yapıp <code>renkler[x % 5]</code> dene. Neden hep aynı renk geliyor? x\'leri 5\'e böl.' + C('10, 20, 30… hepsi 5\'in katı; 5\'e bölününce kalan hep 0 olur ve liste her turda ilk rengi verir. <code>renkler[x // 10 % 5]</code> yazarsan x önce 1, 2, 3… olur, renkler de sırayla değişir.'), '<code>range(130, 0, -10)</code> yaz: sayılar geriye gider.', '<code>for harf in "PYTHON":</code> yaz ve harfi yazdır. for yalnızca sayılarda dolaşmaz.'],
         dikkat: '<code>range(5)</code> 5\'i içermez: 0, 1, 2, 3, 4. Beş sayı vardır ama sonuncusu 4\'tür.',
         gorev: {
           metin: 'Roket için geri sayımı döngüyle yap: 10\'dan 1\'e kadar <b>her sayı ayrı satırda</b>, en sonda bir kez <code>Ateş!</code> yazsın. Tek bir <code>for</code> kullan.',
@@ -94,10 +96,10 @@ while kumbara < 100:
     print(f"{hafta}. hafta: {kumbara} TL")
 
 print("Hedefe", hafta, "haftada ulaştın.")`,
-        tahmin: { soru: 'Kumbara tam 100\'e denk gelmiyor. Ne zaman durur?', secenek: ['90\'da, 100\'ü geçmemek için', '105\'te', 'Hiç durmaz'], dogru: 1, neden: '90 hâlâ 100\'den küçük, bir tur daha döner. 105 olunca bir sonraki kontrolde koşul yanlış çıkar.' },
+        tahmin: { soru: 'Kumbara tam 100\'e denk gelmiyor. Ne zaman durur?', secenek: ['90\'da, 100\'ü geçmemek için', '105\'te', 'Hiç durmaz'], dogru: 1, yanlis: ['Program 100\'ü geçmemeye çalışmaz, yalnızca "100\'den küçük mü?" diye sorar. 90 için cevap evet.', '', 'Hiç durmaması için kumbaranın hep 100\'den küçük kalması gerekirdi. Oysa her turda 15 artıyor.'], neden: '90 hâlâ 100\'den küçük, bir tur daha döner. 105 olunca bir sonraki kontrolde koşul yanlış çıkar.' },
         satirlar: [[1, 2, 'Döngüden önce başlangıç değerleri.'], [4, 4, '"Kumbara 100\'den küçük oldukça tekrarla."'], [5, 6, 'Her turda ikisi de değişiyor. Koşulu bir gün yanlış yapacak olan 6. satır.'], [9, 9, 'Döngüden çıkınca bir kez.']],
         ayar: [{ ad: 'Haftalık', bul: 'kumbara + ', tur: 'aralik', min: 1, max: 60 }, { ad: 'Hedef', bul: 'kumbara < ', tur: 'aralik', min: 10, max: 300, adim: 10 }],
-        dene: ['Haftalık para 15 yerine kumbaradaki kadar olsun: <code>kumbara = kumbara * 2</code>. Başlangıç 0 ise ne olur? Durdur düğmesi hazır.', 'Hedefi 0 yap. Gövde kaç kez çalıştı?', '"Adım adım" ile çalıştır; koşul satırına kaç kez dönüldüğünü say.'],
+        dene: ['Haftalık para 15 yerine kumbaradaki kadar olsun: <code>kumbara = kumbara * 2</code>. Başlangıç 0 ise ne olur? Durdur düğmesi hazır.' + C('Program hiç durmaz: 0\'ın iki katı yine 0\'dır, kumbara 100\'e yaklaşmaz bile. Başlangıcı 1 yaparsan 7 haftada biter.'), 'Hedefi 0 yap. Gövde kaç kez çalıştı?' + C('0 kez. <code>while</code> daha ilk turdan önce sorar: 0 &lt; 0 yanlış, gövdeye hiç girilmez.'), '"Adım adım" ile çalıştır; koşul satırına kaç kez dönüldüğünü say.' + C('8 kez. 7 turun her birinden önce bir kez, bir de "hayır" cevabını aldığı son kontrol.')],
         dikkat: 'Program susup kalırsa sonsuz döngüye girmiş olabilir. Durdur\'a bas, sonra koşuldaki değişkenin gövdede gerçekten değişip değişmediğine bak.',
         gorev: {
           metin: 'Kapıda karşılama programı: isim sorsun, <code>Hoş geldin</code> desin, tekrar sorsun. Boş bırakıp Enter\'a basılınca dursun ve <b>kaç kişinin</b> geldiğini yazsın.',
@@ -137,7 +139,7 @@ for satir in range(6):
     for sutun in range(7):
         t.goto(-210 + sutun * 70, 175 - satir * 70)
         t.dot(50, renkler[(satir + sutun) % 3])`,
-        tahmin: { soru: 'Toplam kaç nokta basılır?', secenek: ['13', '42', '7'], dogru: 1, neden: '6 satırın her birinde 7 sütun: 6 × 7 = 42.' },
+        tahmin: { soru: 'Toplam kaç nokta basılır?', secenek: ['13', '42', '7'], dogru: 1, yanlis: ['13, 6 ile 7\'nin toplamı. Oysa iç döngü bir kez değil, her satırda baştan dönüyor.', '', '7 yalnızca bir satırdaki nokta sayısı. Dış döngü bunu altı kez yaptırıyor.'], neden: '6 satırın her birinde 7 sütun: 6 × 7 = 42.' },
         satirlar: [[7, 7, 'Dış döngü: hangi satırdayız?'], [8, 8, 'İç döngü: o satırda soldan sağa. 4 boşluk içeride.'], [9, 9, 'Adres hesaplanıyor. Sütun arttıkça sağa, satır arttıkça <b>aşağı</b>.'], [10, 10, '8 boşluk içeride: iç döngünün gövdesi. Satır + sütun, çapraz desen veriyor.']],
         ayar: [{ ad: 'Satır', bul: 'for satir in range(', tur: 'aralik', min: 1, max: 7 }, { ad: 'Sütun', bul: 'for sutun in range(', tur: 'aralik', min: 1, max: 7 }, { ad: 'Nokta', bul: 't.dot(', tur: 'aralik', min: 10, max: 100, adim: 5 }],
         dene: ['<code>(satir + sutun)</code> yerine yalnız <code>satir</code>, sonra yalnız <code>sutun</code>, sonra <code>satir * sutun</code> yaz.', 'Noktanın boyunu sütuna bağla: <code>10 + sutun * 7</code>', 'İki <code>for</code>\'un yerini değiştir. Resim aynı ama çizim sırası farklı.'],
@@ -198,7 +200,7 @@ for m in range(30):
     t.goto(yer)
     t.setheading(yon)
     t.left(360 / kenar + 2)`,
-        tahmin: { soru: '<code>t.goto(yer)</code> satırından önce kalem havada olmasaydı?', secenek: ['Fark etmezdi', 'Her küçük spiralden köşeye bir çizgi giderdi', 'Hata verirdi'], dogru: 1, neden: 'goto da yürümektir. Kalem kâğıttaysa iz bırakır.' },
+        tahmin: { soru: '<code>t.goto(yer)</code> satırından önce kalem havada olmasaydı?', secenek: ['Fark etmezdi', 'Her küçük spiralden köşeye bir çizgi giderdi', 'Hata verirdi'], dogru: 1, yanlis: ['<code>goto</code> kaplumbağayı ışınlamaz, yürütür. Kalem kâğıttaysa ne olur?', '', 'Kalemin kâğıtta olması yazım yanlışı değil. Program çalışır, yalnızca resim değişir.'], neden: 'goto da yürümektir. Kalem kâğıttaysa iz bırakır.' },
         satirlar: [[9, 10, 'Büyük spiral: kalem havada, köşeden köşeye.'], [11, 12, 'Not defteri: neredeydim, nereye bakıyordum?'], [14, 19, 'Küçük spiral. <code>m // 2</code> yüzünden dışarıdakiler daha uzun.'], [21, 23, 'Notlara dön, sonra büyük spiralin kendi dönüşünü yap.']],
         ayar: [{ ad: 'Kenar', bul: 'kenar = ', tur: 'aralik', min: 2, max: 5 }, { ad: 'Köşe sayısı', bul: 'for m in range(', tur: 'aralik', min: 5, max: 34 }, { ad: 'Aralık', bul: 'm * ', tur: 'aralik', min: 3, max: 12 }],
         dene: ['21. ve 22. satırların başına <code>#</code> koy, çalıştır, sonra geri al. Not defterinin değerini görürsün.', 'Küçük spiral yerine <code>t.write(m)</code> yaz: köşeler numaralansın.', 'İç döngüde <code>t.width(n / 8 + 1)</code> kullan.'],

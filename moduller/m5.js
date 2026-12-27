@@ -1,7 +1,9 @@
 /* Modül 5 — Koşullar */
 (function (kok) {
   'use strict';
-  var CK = kok.CK, R = String.raw;
+  var CK = kok.CK, R = String.raw,
+    /* soru soran denemelerin açılır cevabı */
+    C = function (m) { return ' <details><summary style="min-height:44px;padding:.6rem 0;box-sizing:border-box;cursor:pointer"><b>Cevabı gör</b></summary><p style="margin:0;padding:0 .8rem .8rem">' + m + '</p></details>'; };
   CK.modulEkle({
     no: 5, ad: 'Koşullar', renk: '#AEE8DC', kisa: 'Karar ver, dallara ayrıl, şifrele', rozet: 'Karar Verici',
     ozet: 'Aynı program her seferinde aynı şeyi yapmak zorunda değil. Duruma bakıp yol seçmesini burada öğretiyorsun.',
@@ -22,10 +24,10 @@ print("Çocuk mu?", cocuk)
 
 if cocuk:
     print("Öğrenci bileti: 20 TL")`,
-        tahmin: { soru: '<code>cocuk</code> değişkeninin içinde ne var?', secenek: ['11', 'True', '"yas < 18" yazısı'], dogru: 1, neden: 'Önce sorunun cevabı bulunur, etiket o cevaba takılır.' },
+        tahmin: { soru: '<code>cocuk</code> değişkeninin içinde ne var?', secenek: ['11', 'True', '"yas < 18" yazısı'], dogru: 1, yanlis: ['11, <code>yas</code> adının değeri. <code>cocuk</code> adına ise bir sorunun cevabı takılıyor.', '', 'Tırnak olsaydı yazı olurdu. Tırnaksız <code>yas &lt; 18</code> bir soru; Python önce cevabını bulur.'], neden: 'Önce sorunun cevabı bulunur, etiket o cevaba takılır.' },
         satirlar: [[3, 5, 'Üç soru: büyük mü, eşit mi, farklı mı?'], [7, 7, 'Sorunun cevabını da bir ada takabilirsin.'], [10, 11, '<code>if</code> "eğer" demek. Koşul True ise içeriden başlayan satır çalışır, değilse atlanır.']],
         ayar: [{ ad: 'Yaş', bul: 'yas = ', tur: 'aralik', min: 1, max: 40 }],
-        dene: ['<code>print("elma" == "Elma")</code> ve <code>print("elma" < "muz")</code> dene.', '<code>print(9 < yas < 13)</code> yaz. Python bunu matematikteki gibi okur.', '<code>if cocuk:</code> yerine <code>if True:</code> ve <code>if False:</code> koy.'],
+        dene: ['<code>print("elma" == "Elma")</code> ve <code>print("elma" < "muz")</code> dene.' + C('İlki <code>False</code>: büyük ve küçük harf Python için ayrı harflerdir. İkincisi <code>True</code>: metinlerde "küçük", sözlükte önce gelen demektir.'), '<code>print(9 < yas < 13)</code> yaz. Python bunu matematikteki gibi okur.', '<code>if cocuk:</code> yerine <code>if True:</code> ve <code>if False:</code> koy.'],
         dikkat: '<code>if yas = 11:</code> yazarsan Python durur ve "== mi demek istedin?" diye sorar. Karşılaştırma hep iki eşittir.',
         gorev: {
           metin: '<code>buyuk</code> adı "sayi 10\'dan büyük mü" sorusunun, <code>cift</code> adı "sayi çift mi" sorusunun cevabını tutsun. Sayı değişince ikisi de kendiliğinden doğru olmalı.',
@@ -62,10 +64,10 @@ else:
 
 print("İyi eğlenceler.")`,
         girdi: ['124'],
-        tahmin: { soru: 'Boyu tam 130 olan biri biner mi?', secenek: ['Evet', 'Hayır', 'Program karar veremez'], dogru: 0, neden: '<code>>=</code> "büyük ya da eşit" demek. Yalnız <code>></code> olsaydı kapıda kalırdı.' },
+        tahmin: { soru: 'Boyu tam 130 olan biri biner mi?', secenek: ['Evet', 'Hayır', 'Program karar veremez'], dogru: 0, yanlis: ['', 'Yalnız <code>&gt;</code> olsaydı binemezdi. Buradaki işaretin yanında bir de eşittir var.', 'Koşulun cevabı ya True ya False olur, ortası yok. 130, 130\'a eşit mi?'], neden: '<code>>=</code> "büyük ya da eşit" demek. Yalnız <code>></code> olsaydı kapıda kalırdı.' },
         satirlar: [[3, 5, 'Koşul doğruysa bu iki satır.'], [6, 8, 'Değilse bu iki satır. <code>eksik</code> yalnızca burada hesaplanır.'], [10, 10, 'Girintisiz: her durumda çalışır.']],
         ayar: [{ ad: 'Sınır', bul: 'boy >= ', tur: 'aralik', min: 90, max: 200, adim: 5 }, { ad: 'Hesaptaki sınır', bul: 'eksik = ', tur: 'aralik', min: 90, max: 200, adim: 5 }],
-        dene: ['Yalnızca ilk sınırı 150 yap, 140 yaz. Mesajdaki hata nereden geldi? <code>sinir = 130</code> diye tek bir değişkenle düzelt.', 'Boy yerine harf yazınca ne oluyor?', '129, 130 ve 131 dene. Hatalar en çok sınırda saklanır.'],
+        dene: ['Yalnızca ilk sınırı 150 yap, 140 yaz. Mesajdaki hata nereden geldi? <code>sinir = 130</code> diye tek bir değişkenle düzelt.' + C('Sınır iki yerde yazılıydı, sen yalnız birini değiştirdin. Hesap hâlâ 130 kullandığı için eksik −10 çıktı. Aynı sayıyı iki yerde tutma, bir ada tak.'), 'Boy yerine harf yazınca ne oluyor?' + C('<b>ValueError</b>. <code>int</code> yalnızca rakam okur; "yüz otuz" onun için sayı değildir.'), '129, 130 ve 131 dene. Hatalar en çok sınırda saklanır.'],
         dikkat: '<code>else</code>, <code>if</code> ile aynı hizada olmalı ve satır sonunda <code>:</code> ister. Araya girintisiz bir satır girerse else sahipsiz kalır.',
         gorev: {
           metin: 'Bir sayı sor. Çiftse <code>çift</code>, tekse <code>tek</code> yazsın.',
@@ -99,10 +101,10 @@ elif derece >= 10:
 else:
     print("Mont, atkı, eldiven.")`,
         girdi: ['22'],
-        tahmin: { soru: '35 derece, 20\'den ve 10\'dan da büyük. Kaç mesaj yazılır?', secenek: ['1', '3', '4'], dogru: 0, neden: 'İlk doğru dal çalışınca zincirin geri kalanı atlanır.' },
+        tahmin: { soru: '35 derece, 20\'den ve 10\'dan da büyük. Kaç mesaj yazılır?', secenek: ['1', '3', '4'], dogru: 0, yanlis: ['', 'Üç koşul da doğru, ama <code>elif</code> ancak üstündekiler tutmazsa sorulur.', '4, bütün dalların sayısı. Bir zincirde en çok bir dal çalışır.'], neden: 'İlk doğru dal çalışınca zincirin geri kalanı atlanır.' },
         satirlar: [[3, 4, 'İlk soru en dar koşul.'], [5, 6, 'Buraya gelindiyse 30\'dan küçük olduğunu zaten biliyoruz; "20 ile 29 arası" diye ayrıca yazmaya gerek yok.'], [9, 10, 'Hiçbiri tutmadıysa.']],
         ayar: [{ ad: 'İlk sınır', bul: 'if derece >= ', tur: 'aralik', min: 0, max: 45 }],
-        dene: ['İlk sınırı 5 yap ve 35 yaz. Diğer dallara neden sıra gelmiyor?', 'Bütün <code>elif</code>\'leri <code>if</code> yap, 35 ile dene. Kaç mesaj çıktı?', '0\'ın altı için bir dal ekle: "Bugün kartopu günü." Zincirde nereye koymalısın?'],
+        dene: ['İlk sınırı 5 yap ve 35 yaz. Diğer dallara neden sıra gelmiyor?' + C('35, 5\'ten de büyük; ilk soru "evet" deyince Python alttakileri hiç sormaz. Geniş koşul en üstteyse hepsini yutar.'), 'Bütün <code>elif</code>\'leri <code>if</code> yap, 35 ile dene. Kaç mesaj çıktı?' + C('3 mesaj. Ayrı <code>if</code>\'ler birbirini beklemez, her biri kendi sorusunu sorar ve 35 üçüne de uyar.'), '0\'ın altı için bir dal ekle: "Bugün kartopu günü." Zincirde nereye koymalısın?' + C('<code>else</code>\'ten hemen önce: <code>elif derece &lt; 0:</code>. <code>else</code> kalan her şeyi aldığı için hep en sonda durur.')],
         dikkat: 'Geniş koşulu en üste koyarsan (<code>derece >= 10</code> gibi) altındakiler hiç çalışmaz. En dar olandan başla.',
         gorev: {
           metin: 'İki soruluk mini testin karnesini yaz. 2 doğruda <code>Harika</code>, 1 doğruda <code>Fena değil</code>, 0 doğruda <code>Tekrar dene</code> yazsın. (Cevaplar: 35 ve 8.)',
@@ -167,10 +169,10 @@ for x in range(5, 30):
     t.penup()
     t.backward(x * 8)
     t.left(31)`,
-        tahmin: { soru: 'x = 10 olunca ne çizilir?', secenek: ['Pembe daire', 'Turuncu nokta', 'Yeşil kare'], dogru: 2, neden: '10 çift ama 12\'den büyük değil, <code>and</code> tutmaz. 3\'e bölünmüyor, 9\'dan küçük de değil. Geriye else kalır.' },
+        tahmin: { soru: 'x = 10 olunca ne çizilir?', secenek: ['Pembe daire', 'Turuncu nokta', 'Yeşil kare'], dogru: 2, yanlis: ['Çift olması tuttu, ama <code>and</code> ikinci koşulu da ister: 10, 12\'den büyük mü?', 'Bunun için 10\'un 3\'e tam bölünmesi ya da 9\'dan küçük olması gerekirdi. İkisi de tutmuyor.', ''], neden: '10 çift ama 12\'den büyük değil, <code>and</code> tutmaz. 3\'e bölünmüyor, 9\'dan küçük de değil. Geriye else kalır.' },
         satirlar: [[11, 13, 'İki koşul birden: çift <b>ve</b> 12\'den büyük.'], [14, 15, 'En az biri: 3\'ün katı <b>ya da</b> 9\'dan küçük.'], [16, 20, 'Geri kalanlar kare. if\'in içinde bir döngü daha.'], [22, 24, 'Merkeze dön, biraz çevril, sıradaki şekle geç.']],
         ayar: [{ ad: 'Eşik', bul: 'x > ', tur: 'aralik', min: 0, max: 30 }, { ad: 'Çevrilme', bul: '    t.left(', son: 1, tur: 'aralik', min: 5, max: 90 }],
-        dene: ['<code>and</code> yerine <code>or</code> koy. Daireler neden arttı?', 'İlk koşulun başına <code>not</code> ekle: <code>if not (x % 2 == 0):</code>', 'Dördüncü bir şekil için bir <code>elif</code> daha ekle.'],
+        dene: ['<code>and</code> yerine <code>or</code> koy. Daireler neden arttı?' + C('Artık iki koşuldan biri yetiyor: çift olan her tur da, 12\'den büyük olan her tur da daire çiziyor.'), 'İlk koşulun başına <code>not</code> ekle: <code>if not (x % 2 == 0):</code>', 'Dördüncü bir şekil için bir <code>elif</code> daha ekle.'],
         dikkat: '<code>if x == 3 or 5:</code> beklediğin gibi çalışmaz; Python bunu "x 3 mü, yoksa 5 mi (5 hep doğru)" diye okur. Doğrusu: <code>x == 3 or x == 5</code>',
         gorev: {
           metin: 'Şifreli çizim: kullanıcı adı <code>kaptan</code> <b>ve</b> şifre <code>turta42</code> ise kaplumbağa bir şekil çizsin. İkisinden biri bile yanlışsa hiçbir şey çizmesin, <code>Giriş yok</code> yazsın.',
@@ -216,10 +218,10 @@ for harf in mesaj:
 
 print("Gizli hâli:", gizli)`,
         girdi: ['parkta buluşalım'],
-        tahmin: { soru: 'Mesajdaki boşluklara ne olur?', secenek: ['Bir harfe dönüşür', 'Olduğu gibi kalır', 'Silinir'], dogru: 1, neden: 'Boşluk alfabede yok; <code>else</code> dalı onu değiştirmeden ekliyor.' },
+        tahmin: { soru: 'Mesajdaki boşluklara ne olur?', secenek: ['Bir harfe dönüşür', 'Olduğu gibi kalır', 'Silinir'], dogru: 1, yanlis: ['Dönüşmesi için alfabede bir sırası olmalı. <code>alfabe</code> metninde boşluk var mı, bak.', '', 'Silinmesi için <code>gizli</code> metnine hiç eklenmemesi gerekirdi. <code>else</code> dalı ne yapıyor?'], neden: 'Boşluk alfabede yok; <code>else</code> dalı onu değiştirmeden ekliyor.' },
         satirlar: [[1, 1, 'Türk alfabesi, 29 harf, tek metin hâlinde.'], [5, 5, 'Boş bir metin. Harfler buna birer birer eklenecek.'], [7, 7, 'for, metnin harflerinde tek tek gezer.'], [9, 10, 'Harfin sırasını bul, kaydır, 29\'a göre başa sar, o sıradaki harfi ekle.'], [11, 12, 'Harf değilse dokunma.']],
         ayar: [{ ad: 'Anahtar', bul: 'anahtar = ', tur: 'aralik', min: 0, max: 28 }],
-        dene: ['Çıkan gizli yazıyı kopyala, anahtarı 26 yap (29 − 3), yeniden çalıştır.', '<code>print(ord("a"), chr(97))</code> yaz. Bilgisayar her harfi aslında bir numarayla saklar: ord harften numaraya, chr numaradan harfe gider.', 'Büyük harf yazınca neden değişmiyor?'],
+        dene: ['Çıkan gizli yazıyı kopyala, anahtarı 26 yap (29 − 3), yeniden çalıştır.' + C('Açık mesaj geri gelir. 3 ileri, sonra 26 ileri gidince toplam 29 adım olur; 29 harflik alfabede bu tam bir turdur.'), '<code>print(ord("a"), chr(97))</code> yaz. Bilgisayar her harfi aslında bir numarayla saklar: ord harften numaraya, chr numaradan harfe gider.', 'Büyük harf yazınca neden değişmiyor?' + C('<code>alfabe</code> metninde yalnız küçük harfler var. "P" orada bulunmadığı için <code>else</code> dalına düşer ve olduğu gibi kalır.')],
         dikkat: 'Bu şifre oyun içindir. 29 anahtarın hepsi birkaç saniyede denenebilir; gerçek sırlarını, hele parolalarını bununla koruma.',
         gorev: {
           metin: 'Çözücüyü yaz. Program önce gizli mesajı, sonra anahtarı (sayı) sorsun ve mesajın <b>açık hâlini</b> yazsın. Gönderen ileri kaydırdı, sen geri kaydıracaksın.',
